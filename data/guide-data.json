@@ -1,0 +1,1581 @@
+{
+  "meta": {
+    "title": "좀보이드 생존 매뉴얼",
+    "subtitle": "물리면 끝입니다. 뛰지 말고 걸으세요.",
+    "gameVersion": "Build 42 기준 (직업·특성 수치는 42.18 확인, 서버 버전에 맞게 수정)",
+    "externalMapUrl": "https://b42map.com/"
+  },
+  "moreInfoUrl": {
+    "occupations": "https://namu.wiki/w/Project%20Zomboid/%EC%A7%81%EC%97%85",
+    "beginnerTraits": "https://pzwiki.net/wiki/Trait",
+    "moodles": "https://pzwiki.net/wiki/Moodle",
+    "keybindings": "https://pzwiki.net/wiki/Controls",
+    "survivalTimeline": "https://pzwiki.net/wiki/Helicopter",
+    "serverInfo": "https://pzwiki.net/wiki/Multiplayer"
+  },
+  "gameGoal": {
+    "quote": "이것은 당신이 어떻게 죽었는가에 대한 이야기입니다.",
+    "quoteNote": "게임 시작 화면 문구 — 정해진 엔딩·클리어 조건이 없음",
+    "summary": [
+      "구조는 오지 않는 좀비 사태 속 켄터키주 녹스 카운티(1993년)",
+      "시간이 지나면 물과 전기가 끊기고 상황은 점점 나빠짐",
+      "목표는 \"얼마나 오래, 어떻게 버티는가\" — 우리 팀이 직접 정함"
+    ],
+    "stages": [
+      {
+        "period": "단기 · 첫 주",
+        "title": "살아남아 합류하기",
+        "items": [
+          "무기·가방·물병 확보",
+          "팀원과 거점(소방서) 합류",
+          "첫 차량 확보"
+        ]
+      },
+      {
+        "period": "중기 · 단수·단전 전후",
+        "title": "물과 전기 대비",
+        "items": [
+          "빗물받이통 설치",
+          "발전기 + 발전기 잡지 확보",
+          "통조림·말린 음식 비축"
+        ]
+      },
+      {
+        "period": "장기 · 그 이후",
+        "title": "자급자족 기지",
+        "items": [
+          "농사·사냥·낚시로 식량 자급",
+          "방벽·2층 거점으로 요새화",
+          "생존 일수 갱신, 다른 마을 원정"
+        ]
+      }
+    ],
+    "teamTip": "전투·차량·건설·요리·의료를 나눠 맡아 함께 기지를 키워 가는 과정이 멀티의 재미"
+  },
+  "serverInfo": {
+    "serverName": "OO팀 생존 서버",
+    "ip": "팀장님께 확인 후 입력",
+    "port": "16261",
+    "passwordNote": "사내 메신저 공지 참고 (보안상 웹 미기재)",
+    "spawnTown": "로즈우드 (Rosewood)",
+    "sleepSetting": "수면 불필요 (멀티 편의 설정)",
+    "rules": [
+      "시작 마을은 무조건 [로즈우드]로 선택해 합류하기",
+      "물렸을 경우(Bitten) 거점 밖에서 장비 벗어두고 정리하기",
+      "공용 창고 물품(특히 쇠지렛대, 도끼, 가방, 발전기 잡지)은 사용 후 제자리에",
+      "차량 운전 중 전방 주시 필수 (나무나 좀비 떼 정면충돌 시 엔진 사망)"
+    ],
+    "recommendedMods": [
+      {
+        "name": "Skill Recovery Journal",
+        "desc": "사망 시 스킬 경험치를 일지에 백업/복구 (멘탈 보호 필수)"
+      },
+      {
+        "name": "Common Sense",
+        "desc": "쇠지렛대로 문 따기 등 상식적인 상호작용 추가"
+      },
+      {
+        "name": "Weapon Condition Indicator",
+        "desc": "장착한 무기 내구도를 화면에 직관적으로 표시"
+      }
+    ]
+  },
+  "survivalTimeline": [
+    {
+      "period": "1일차",
+      "title": "무기·가방·물병 확보 & 합류",
+      "desc": "시작 집에서 기본 장비를 챙기고 팀원들과 거점(소방서 추천)으로 모입니다."
+    },
+    {
+      "period": "1~9일차",
+      "title": "TV 공짜 스킬 파밍 (Life and Living)",
+      "desc": "매일 06:00(요리), 12:00(목공), 18:00(생존)에 TV를 틀어두면 공짜로 경험치가 오릅니다."
+    },
+    {
+      "period": "6~9일차 중 1회",
+      "title": "헬리콥터 이벤트 (주의!)",
+      "desc": "헬기 소리가 들리면 주변 좀비가 몰려옵니다. 실내에서 커튼을 닫고 숨거나 차로 멀리 피하세요."
+    },
+    {
+      "period": "0~30일차 사이",
+      "title": "단수 및 단전 발생",
+      "desc": "물과 전기가 랜덤 시점에 끊깁니다. 미리 빗물받이통(목공)과 발전기+발전기 사용법 잡지를 확보해야 합니다."
+    }
+  ],
+  "keybindings": [
+    {
+      "key": "Q",
+      "action": "소리 지르기 (절대 금지!)",
+      "category": "위험",
+      "danger": true,
+      "note": "누르는 순간 동네 좀비가 다 몰려옵니다. 시작 전 키 설정에서 멀리 옮기는 것을 강력 추천합니다."
+    },
+    {
+      "key": "WASD",
+      "action": "이동 (기본 걷기)",
+      "category": "이동",
+      "danger": false,
+      "note": "걷기 속도만으로도 일반 좀비를 따돌릴 수 있습니다."
+    },
+    {
+      "key": "Shift",
+      "action": "달리기 (조깅)",
+      "category": "이동",
+      "danger": false,
+      "note": "스태미나가 빨리 닳으니 급할 때만 짧게. 전력질주는 기본 Alt."
+    },
+    {
+      "key": "C",
+      "action": "앉기 (은신 이동)",
+      "category": "이동",
+      "danger": false,
+      "note": "소음과 시야 노출을 줄여줍니다. 파밍 시 기본 자세."
+    },
+    {
+      "key": "우클릭 (유지)",
+      "action": "전투 조준 자세",
+      "category": "전투",
+      "danger": false,
+      "note": "우클릭을 누른 채로 뒷걸음질 치면서 좌클릭으로 때리는 것이 기본입니다."
+    },
+    {
+      "key": "Space",
+      "action": "밀치기",
+      "category": "전투",
+      "danger": false,
+      "note": "가장 중요한 생존 키! 코앞 좀비를 밀어 넘어뜨린 뒤, 쓰러진 좀비는 바닥 공격(기본 Alt)으로 처치."
+    },
+    {
+      "key": "E",
+      "action": "상호작용 (문/창문 열기, 탑승)",
+      "category": "상호작용",
+      "danger": false,
+      "note": "창문 앞에서 길게 누르면 창문을 넘습니다. (깨진 유리창은 먼저 제거 필수)"
+    },
+    {
+      "key": "V",
+      "action": "차량 원형 메뉴",
+      "category": "차량",
+      "danger": false,
+      "note": "차 안에서 V를 누르면 배선 따기, 좌석 이동, 에어컨, 트렁크 열기 등이 가능합니다."
+    },
+    {
+      "key": "H",
+      "action": "건강 상태창 열기",
+      "category": "상태",
+      "danger": false,
+      "note": "출혈, 긁힘, 물림 여부를 확인하고 붕대를 감을 때 사용합니다."
+    },
+    {
+      "key": "M",
+      "action": "지도 열기",
+      "category": "편의",
+      "danger": false,
+      "note": "팀원 위치 확인 및 주요 파밍 장소 메모가 가능합니다."
+    }
+  ],
+  "moodles": [
+    {
+      "id": "bleeding",
+      "name": "출혈 (Bleeding)",
+      "category": "응급",
+      "dangerLevel": "high",
+      "emoji": "🩸",
+      "image": "assets/images/moodles/bleeding.png",
+      "cause": "좀비 공격, 깨진 유리창 넘기, 숲속에서 뛰다 나뭇가지에 긁힘",
+      "fix": "H키로 상처에 붕대를 감으세요. 찢은 천도 쓸 수 있습니다."
+    },
+    {
+      "id": "bitten",
+      "name": "물림 / 감염 (Bitten)",
+      "category": "응급",
+      "dangerLevel": "critical",
+      "emoji": "🧟",
+      "image": "assets/images/moodles/sick.png",
+      "cause": "좀비에게 물림. 긁힘 7%·찢어짐 25% 감염, 물림은 사실상 확정 (서버 설정에 따라 다름).",
+      "fix": "치료 불가. 장비를 거점에 두고 새 캐릭터로 합류하세요."
+    },
+    {
+      "id": "overencumbered",
+      "name": "과적 (무거움)",
+      "category": "신체",
+      "dangerLevel": "medium",
+      "emoji": "🎒",
+      "image": "assets/images/moodles/heavy.png",
+      "cause": "인벤토리 무게 한도 초과",
+      "fix": "짐을 바닥·차량에 내려 무게를 줄이세요. 오래 두면 다칩니다."
+    },
+    {
+      "id": "exhausted",
+      "name": "지침 (스태미나 고갈)",
+      "category": "신체",
+      "dangerLevel": "high",
+      "emoji": "😮‍💨",
+      "image": "assets/images/moodles/exhausted.png",
+      "cause": "달리기, 연속 근접 전투, 무거운 짐 운반",
+      "fix": "전투를 멈추고 앉아서 쉬세요. 달리기·공격이 힘들어집니다."
+    },
+    {
+      "id": "muscle_strain",
+      "name": "근육 피로 (Build 42)",
+      "category": "신체",
+      "dangerLevel": "medium",
+      "emoji": "💪",
+      "image": "assets/images/moodles/pain.png",
+      "cause": "무거운 근접무기를 쉬지 않고 오래 휘두름 (Build 42 신규 시스템)",
+      "fix": "무리한 연속 공격을 줄이고 쉬거나 팀원과 교대하세요."
+    },
+    {
+      "id": "panic",
+      "name": "공황 (Panic)",
+      "category": "정신",
+      "dangerLevel": "medium",
+      "emoji": "😱",
+      "image": "assets/images/moodles/panic.png",
+      "cause": "좀비를 여러 마리 동시에 목격하거나 갑자기 마주침",
+      "fix": "좀비 시야에서 벗어나 숨으면 서서히 진정됩니다."
+    },
+    {
+      "id": "thirsty",
+      "name": "목마름 (Thirsty)",
+      "category": "생존",
+      "dangerLevel": "low",
+      "emoji": "💧",
+      "image": "assets/images/moodles/thirsty.png",
+      "cause": "수분 부족",
+      "fix": "물병을 채워 들고 다니세요. 옵션의 자동 마시기를 켜 두면 편합니다."
+    },
+    {
+      "id": "hungry",
+      "name": "배고픔 (Hungry)",
+      "category": "생존",
+      "dangerLevel": "low",
+      "emoji": "🍗",
+      "image": "assets/images/moodles/hungry.png",
+      "cause": "식사 부족",
+      "fix": "냉장고 신선식품부터 먹고 통조림은 아끼세요. 썩은 음식 금지!"
+    },
+    {
+      "id": "wet_cold",
+      "name": "젖음 / 감기 (Wet & Cold)",
+      "category": "상태",
+      "dangerLevel": "medium",
+      "emoji": "🌧️",
+      "image": "assets/images/moodles/wet.png",
+      "cause": "비를 오래 맞거나 땀이 식음",
+      "fix": "수건으로 닦고 실내에서 따뜻하게 쉬세요. 기침 소리에 좀비가 몰립니다."
+    },
+    {
+      "id": "bored_unhappy",
+      "name": "지루함 / 우울함",
+      "category": "정신",
+      "dangerLevel": "low",
+      "emoji": "😑",
+      "image": "assets/images/moodles/bored.png",
+      "cause": "실내에만 오래 있거나, 단조로운 음식 섭취, 좀비 시체 주변 체류",
+      "fix": "밖에서 바람 쐬기, 잡지 읽기, 맛있는 음식으로 풀어요."
+    }
+  ],
+  "occupations": [
+    {
+      "id": "fireofficer",
+      "name": "소방관",
+      "role": "전투/파밍",
+      "points": 0,
+      "bonuses": "체력 +1, 근력 +1, 도끼 +1, 전력질주 +1",
+      "special": "없음",
+      "teamTip": "초반 탱커 겸 근접 담당. 초보 1순위.",
+      "difficulty": "쉬움",
+      "beginnerPick": true,
+      "oneLiner": "앞장서서 좀비 때려잡는 분",
+      "recommendedTraits": [
+        "강인함(또는 운동선수)",
+        "손재주",
+        "고양이 눈"
+      ],
+      "avoidTraits": [
+        "허약함",
+        "저체력",
+        "평화주의자"
+      ],
+      "earlyTasks": [
+        "소방서에서 소방도끼·방화복 파밍",
+        "파밍 선두에서 좀비 어그로 분산"
+      ]
+    },
+    {
+      "id": "burglar",
+      "name": "도둑",
+      "role": "차량/기동",
+      "points": -6,
+      "bonuses": "은신 +2, 발소리 숨기기 +2, 날렵함 +2",
+      "special": "차량 배선 따기 (열쇠·스킬 없이 시동)",
+      "teamTip": "초반 차량 확보 담당. 팀에 1명 권장.",
+      "difficulty": "쉬움",
+      "beginnerPick": true,
+      "oneLiner": "차 훔쳐 팀을 태우는 분",
+      "recommendedTraits": [
+        "고양이 눈",
+        "손재주",
+        "스피드광(주의: 사고 위험)"
+      ],
+      "avoidTraits": [
+        "일요일 운전자",
+        "서투름"
+      ],
+      "earlyTasks": [
+        "승합차·픽업 찾아 V키로 배선 따기",
+        "주유소에서 기름통 확보"
+      ]
+    },
+    {
+      "id": "carpenter",
+      "name": "목수",
+      "role": "거점/제작",
+      "points": -2,
+      "bonuses": "목공 +4, 조각 +1, 짧은 둔기 +1, 석공 +1, 정비 +1",
+      "special": "없음",
+      "teamTip": "방어벽·2층 계단·빗물받이통 제작 담당.",
+      "difficulty": "쉬움",
+      "beginnerPick": true,
+      "oneLiner": "집 요새화가 취향인 분",
+      "recommendedTraits": [
+        "손재주",
+        "체계적",
+        "빠른 학습자"
+      ],
+      "avoidTraits": [
+        "느린 학습자",
+        "무질서함"
+      ],
+      "earlyTasks": [
+        "망치·톱·못 챙기기",
+        "창문 판자질, 빗물받이통 준비"
+      ]
+    },
+    {
+      "id": "policeofficer",
+      "name": "경찰관",
+      "role": "전투/파밍",
+      "points": -4,
+      "bonuses": "조준 +4, 재장전 +1, 날렵함 +1",
+      "special": "없음",
+      "teamTip": "총기 화력 담당. 초반엔 근접 병행.",
+      "difficulty": "보통",
+      "beginnerPick": false,
+      "oneLiner": "샷건으로 화력 지원하는 분",
+      "recommendedTraits": [
+        "용감함",
+        "고양이 눈",
+        "손재주"
+      ],
+      "avoidTraits": [
+        "겁쟁이",
+        "광장공포증",
+        "난청"
+      ],
+      "earlyTasks": [
+        "초반엔 근접 무기 위주 (총소리 주의)",
+        "경찰서에서 총기·탄약 확보"
+      ]
+    },
+    {
+      "id": "veteran",
+      "name": "베테랑",
+      "role": "전투/파밍",
+      "points": -8,
+      "bonuses": "조준 +2, 재장전 +2",
+      "special": "둔감함 (공황 완전 면역)",
+      "teamTip": "공황에 안 걸리는 총기 전문가.",
+      "difficulty": "보통",
+      "beginnerPick": false,
+      "oneLiner": "좀비 떼 앞에서도 안 쫄 분",
+      "recommendedTraits": [
+        "손재주",
+        "고양이 눈"
+      ],
+      "avoidTraits": [
+        "용감함·겁쟁이 (선택 불가)"
+      ],
+      "earlyTasks": [
+        "포인트 부족, 초반엔 근접전 보조",
+        "대규모 파밍 때 총기 화력 담당"
+      ]
+    },
+    {
+      "id": "mechanic",
+      "name": "정비공",
+      "role": "차량/기동",
+      "points": -4,
+      "bonuses": "차량정비 +4, 용접 +1",
+      "special": "아마추어 정비공",
+      "teamTip": "차량 수리·부품 교체 담당. 중반 핵심.",
+      "difficulty": "보통",
+      "beginnerPick": false,
+      "oneLiner": "고장 난 차를 고치는 분",
+      "recommendedTraits": [
+        "손재주",
+        "체계적",
+        "빠른 학습자"
+      ],
+      "avoidTraits": [
+        "일요일 운전자",
+        "느린 학습자"
+      ],
+      "earlyTasks": [
+        "렌치·잭·펌프·드라이버 확보",
+        "도둑이 가져온 차 엔진·타이어 점검"
+      ]
+    },
+    {
+      "id": "chef",
+      "name": "요리사",
+      "role": "생활/지원",
+      "points": -2,
+      "bonuses": "요리 +4, 도축 +2, 짧은 날붙이 +1, 정비 +1",
+      "special": "요리사",
+      "teamTip": "식량 효율과 팀원 배식 담당.",
+      "difficulty": "쉬움",
+      "beginnerPick": true,
+      "oneLiner": "팀원 밥을 챙기는 분",
+      "recommendedTraits": [
+        "체계적",
+        "손재주",
+        "고양이 눈"
+      ],
+      "avoidTraits": [
+        "과체중/저체중(초반 관리 번거로움)"
+      ],
+      "earlyTasks": [
+        "단전 전 냉장고 신선식품부터 요리",
+        "냄비·프라이팬·조미료·캔따개 확보"
+      ]
+    },
+    {
+      "id": "farmer",
+      "name": "농부",
+      "role": "생활/지원",
+      "points": 0,
+      "bonuses": "농사 +4, 축산 +1, 근력 +1",
+      "special": "없음",
+      "teamTip": "단수·단전 후 식량 자급 담당. 장기전용.",
+      "difficulty": "보통",
+      "beginnerPick": false,
+      "oneLiner": "느긋하게 밭 가꿀 분",
+      "recommendedTraits": [
+        "야외 활동가",
+        "체계적",
+        "손재주"
+      ],
+      "avoidTraits": [
+        "광장공포증"
+      ],
+      "earlyTasks": [
+        "모종삽·물뿌리개·씨앗 확보",
+        "초반엔 파밍 보조, 거점 안정 후 밭 조성"
+      ]
+    },
+    {
+      "id": "doctor",
+      "name": "의사",
+      "role": "생활/지원",
+      "points": 0,
+      "bonuses": "의료 +6, 짧은 날붙이 +1",
+      "special": "없음",
+      "teamTip": "골절·깊은 상처 치료 담당. 감염은 불가.",
+      "difficulty": "보통",
+      "beginnerPick": false,
+      "oneLiner": "다친 팀원을 치료하는 분",
+      "recommendedTraits": [
+        "손재주",
+        "빠른 학습자",
+        "체계적"
+      ],
+      "avoidTraits": [
+        "혈액 공포증"
+      ],
+      "earlyTasks": [
+        "병원·약국에서 소독약·바늘·진통제 확보",
+        "팀원에게 비상 붕대 분배"
+      ]
+    },
+    {
+      "id": "unemployed",
+      "name": "무직",
+      "role": "생활/지원",
+      "points": 8,
+      "bonuses": "없음",
+      "special": "없음",
+      "teamTip": "시작 포인트가 가장 많아 자유 조합.",
+      "difficulty": "어려움",
+      "beginnerPick": false,
+      "oneLiner": "특성을 직접 조합할 분",
+      "recommendedTraits": [
+        "강인함",
+        "운동선수",
+        "손재주",
+        "고양이 눈"
+      ],
+      "avoidTraits": [
+        "초보자는 단점 특성 과다 선택 주의"
+      ],
+      "earlyTasks": [
+        "스킬 보너스 없음, 1~9일차 TV 시청 필수",
+        "부족한 팀 역할 보조"
+      ]
+    }
+  ],
+  "teamRoster": [],
+  "beginnerTraits": {
+    "good": [
+      {
+        "name": "손재주 (Dextrous)",
+        "cost": -2,
+        "desc": "인벤토리 이동·로프 오르기·무기 꺼내기가 빨라짐."
+      },
+      {
+        "name": "고양이 눈 (Cat's Eyes)",
+        "cost": -3,
+        "desc": "밤과 어두운 곳에서 더 잘 보임."
+      },
+      {
+        "name": "강인함 (Strong) / 운동선수 (Athletic)",
+        "cost": -10,
+        "desc": "강인함은 소지 무게, 운동선수는 달리기 지구력."
+      }
+    ],
+    "freePointBad": [
+      {
+        "name": "높은 갈증 (High Thirst)",
+        "cost": 2,
+        "desc": "물을 더 자주 마셔야 함. B42에서 포인트가 크게 줄어(+6 → +2) 이득이 작음."
+      },
+      {
+        "name": "느린 독서가 (Slow Reader)",
+        "cost": 2,
+        "desc": "책 읽는 시간이 길어짐. 멀티에선 부담 적음."
+      },
+      {
+        "name": "약한 위장 (Weak Stomach)",
+        "cost": 2,
+        "desc": "음식 탈 날 확률 증가. 상한 음식은 어차피 금지."
+      },
+      {
+        "name": "근시 (Short Sighted)",
+        "cost": 2,
+        "desc": "먼 곳이 흐리게 보임. 안경을 찾아 쓰세요."
+      }
+    ]
+  },
+  "day1Checklist": [
+    {
+      "id": "chk_1",
+      "step": "1",
+      "title": "키 설정에서 [Q] 키 다른 곳으로 옮기기",
+      "detail": "실수로 소리 질러서 1분 만에 사망하는 것을 방지합니다."
+    },
+    {
+      "id": "chk_2",
+      "step": "2",
+      "title": "시작 집 창문 커튼(시트) 전부 닫기",
+      "detail": "창문 우클릭 → 커튼 닫기. 바깥 좀비 시야를 차단해야 안전합니다."
+    },
+    {
+      "id": "chk_3",
+      "step": "3",
+      "title": "무기·물병·가방 3종 세트 챙기기",
+      "detail": "부엌에서 프라이팬/칼/물병, 옷장에서 가방을 찾아 장착하세요."
+    },
+    {
+      "id": "chk_4",
+      "step": "4",
+      "title": "비상용 찢어진 천(붕대) 2~3개 준비",
+      "detail": "안 입는 옷을 우클릭해 찢어두면 출혈 시 즉시 지혈할 수 있습니다."
+    },
+    {
+      "id": "chk_5",
+      "step": "5",
+      "title": "TV 켜고 볼륨 줄이기 (볼륨 1~2칸)",
+      "detail": "Life and Living 채널로 공짜 스킬을 얻되, 소리가 크면 좀비가 몰립니다."
+    },
+    {
+      "id": "chk_6",
+      "step": "6",
+      "title": "손목시계(디지털) 줍기",
+      "detail": "좀비를 처치해 디지털 시계를 차면 현재 시간과 온도를 알 수 있습니다."
+    },
+    {
+      "id": "chk_7",
+      "step": "7",
+      "title": "팀원들과 로즈우드 거점(소방서 등)으로 합류",
+      "detail": "절대 뛰지 말고 걸어서 이동하며, 3마리 이상 몰리면 돌아가세요."
+    }
+  ],
+  "townMap": {
+    "name": "로즈우드 지도",
+    "note": "번호를 누르면 아래 설명이 강조됨. 거리는 지도 축척 기준 어림값(1칸 = 게임 바닥 타일 1개)이고, 이미지 속 작은 라벨은 참고용.",
+    "image": "assets/images/map/rosewood.jpg",
+    "imageWidth": 496,
+    "imageHeight": 403,
+    "imageAlt": "로즈우드 지도. 가운데 남북 메인스트리트, 남쪽 큰길에 경찰서와 소방서, 동쪽에 학교, 서쪽 멀리 교도소, 남쪽 끝에 주유소",
+    "imageSource": "팀 제공 지도 캡처",
+    "places": [
+      {
+        "no": 1,
+        "id": "fire_station",
+        "name": "소방서",
+        "kind": "base",
+        "px": 297,
+        "py": 184,
+        "loot": [
+          "소방도끼",
+          "방화복"
+        ],
+        "tip": "팀 거점 1순위. 남쪽 큰길가, 경찰서와 나란히 있음",
+        "how": "시작 후 이곳으로 모이기"
+      },
+      {
+        "no": 2,
+        "id": "police_station",
+        "name": "경찰서",
+        "kind": "danger",
+        "px": 269,
+        "py": 184,
+        "loot": [
+          "총기",
+          "탄약"
+        ],
+        "tip": "좀비가 많을 수 있음. 팀이 모인 뒤 함께 진입",
+        "how": "소방서에서 서쪽으로 약 80칸"
+      },
+      {
+        "no": 3,
+        "id": "church",
+        "name": "교회",
+        "kind": "loot",
+        "px": 294,
+        "py": 117,
+        "loot": [],
+        "tip": "메인스트리트 동쪽, 학교 앞길 바로 위",
+        "how": "소방서에서 북쪽으로 약 190칸"
+      },
+      {
+        "no": 4,
+        "id": "mart",
+        "name": "마트",
+        "kind": "loot",
+        "px": 296,
+        "py": 90,
+        "loot": [
+          "통조림",
+          "식료품"
+        ],
+        "tip": "메인스트리트 동쪽 큰 상점. 단전 전 신선식품부터",
+        "how": "소방서에서 북쪽으로 약 260칸"
+      },
+      {
+        "no": 5,
+        "id": "motel",
+        "name": "모텔",
+        "kind": "loot",
+        "px": 274,
+        "py": 66,
+        "loot": [],
+        "tip": "메인스트리트 서쪽, 주변에 식당이 모여 있음",
+        "how": "소방서에서 북서쪽으로 약 330칸"
+      },
+      {
+        "no": 6,
+        "id": "auto_shop",
+        "name": "자동차 정비소",
+        "kind": "loot",
+        "px": 301,
+        "py": 36,
+        "loot": [
+          "공구",
+          "차량 부품"
+        ],
+        "tip": "정비공·도둑과 함께 차 정비",
+        "how": "소방서에서 북쪽으로 약 410칸"
+      },
+      {
+        "no": 7,
+        "id": "gas_north",
+        "name": "주유소 (북쪽)",
+        "kind": "fuel",
+        "px": 318,
+        "py": 12,
+        "loot": [
+          "연료"
+        ],
+        "tip": "메인스트리트 북쪽 끝. 기름통 들고 가기",
+        "how": "소방서에서 북동쪽으로 약 470칸"
+      },
+      {
+        "no": 8,
+        "id": "school",
+        "name": "학교",
+        "kind": "loot",
+        "px": 370,
+        "py": 140,
+        "loot": [
+          "책"
+        ],
+        "tip": "동쪽 주택가 끝, 학교 앞길 따라 동쪽으로",
+        "how": "소방서에서 북동쪽으로 약 230칸"
+      },
+      {
+        "no": 9,
+        "id": "gas_south",
+        "name": "주유소 (남쪽)",
+        "kind": "fuel",
+        "px": 349,
+        "py": 356,
+        "loot": [
+          "연료"
+        ],
+        "tip": "마을 남쪽 길 끝. 북쪽 주유소가 위험할 때 대안",
+        "how": "소방서에서 남동쪽으로 약 480칸"
+      },
+      {
+        "no": 10,
+        "id": "prison",
+        "name": "교도소",
+        "kind": "danger",
+        "px": 128,
+        "py": 236,
+        "loot": [],
+        "tip": "서쪽 길 끝. 좀비가 많아 후반 원정용",
+        "how": "소방서에서 남서쪽으로 약 480칸"
+      }
+    ]
+  },
+  "vehicleGuide": {
+    "intro": "차는 팀 파밍 속도를 몇 배로 올려 줌. 아래 순서대로 하면 처음이어도 몰 수 있음 (B42.22 기본 키 기준).",
+    "steps": [
+      {
+        "step": "1",
+        "title": "차 찾기",
+        "detail": "도로·주차장·차고의 차에 다가가 V를 누르면 차량 메뉴가 열림.",
+        "keys": [
+          "V"
+        ]
+      },
+      {
+        "step": "2",
+        "title": "열쇠 확인",
+        "detail": "인벤토리에 열쇠가 있는지, 운전석 점화장치에 꽂혀 있는지 확인.",
+        "keys": []
+      },
+      {
+        "step": "3",
+        "title": "운전석에 타기",
+        "detail": "V → 탑승 → 운전석. 다른 좌석으로 옮길 때는 Z.",
+        "keys": [
+          "V",
+          "Z"
+        ]
+      },
+      {
+        "step": "4",
+        "title": "시동 걸기",
+        "detail": "열쇠가 있으면 N(또는 V → 시동 걸기). 없으면 아래 「열쇠가 없을 때」.",
+        "keys": [
+          "N"
+        ]
+      },
+      {
+        "step": "5",
+        "title": "운전하기",
+        "detail": "W 가속, S 후진, Space 브레이크. 처음엔 천천히, 나무·좀비 떼 정면충돌 금지.",
+        "keys": [
+          "W",
+          "S",
+          "Space"
+        ]
+      },
+      {
+        "step": "6",
+        "title": "기름 넣기",
+        "detail": "연료 게이지는 열쇠를 꽂아야 보임. 바닥나기 전에 아래 「기름 넣기」 순서대로.",
+        "keys": [
+          "V"
+        ]
+      },
+      {
+        "step": "7",
+        "title": "정비 확인",
+        "detail": "차를 세우고 U로 정비창을 열어 타이어·배터리·엔진 상태를 확인.",
+        "keys": [
+          "U"
+        ]
+      },
+      {
+        "step": "8",
+        "title": "주차·보관",
+        "detail": "거점 옆에 세우고 V 메뉴로 문 잠그기. 트렁크는 열어서 짐 보관.",
+        "keys": [
+          "V"
+        ]
+      }
+    ],
+    "noKey": [
+      "조건: 도둑 직업(배선 따기 특성) 또는 전기 1 + 차량정비 2",
+      "운전석에 먼저 앉기",
+      "V → 배선 따기 선택",
+      "성공하면 N(시동 걸기)으로 시동",
+      "조건이 안 되면 도둑 팀원을 부르세요"
+    ],
+    "fuel": [
+      "시동을 끔 (N)",
+      "전기가 들어온 주유기 옆에 주차",
+      "V → 주유기로 연료 넣기",
+      "기름통은 주유기에서 채워 두면 비상용",
+      "기름통으로 넣을 때는 V → 기름 넣기"
+    ],
+    "warnings": [
+      "엔진 소리는 좀비를 끌어옴 — 오래 공회전하지 않기",
+      "차 안에서 Q는 경적 (소리 지르기 아님) — 역시 좀비를 부름",
+      "주행 중에는 정비창(U)을 열 수 없음 — 먼저 세우기",
+      "정비 스킬이 낮으면 부품 교체가 실패할 수 있음 — 정비공에게 맡기기",
+      "배터리가 없거나 방전되면 시동이 걸리지 않음"
+    ],
+    "controls": [
+      {
+        "key": "W",
+        "action": "가속(전진)"
+      },
+      {
+        "key": "S",
+        "action": "후진"
+      },
+      {
+        "key": "Space",
+        "action": "브레이크"
+      },
+      {
+        "key": "N",
+        "action": "시동 걸기·끄기"
+      },
+      {
+        "key": "F",
+        "action": "전조등"
+      },
+      {
+        "key": "Q",
+        "action": "경적"
+      },
+      {
+        "key": "Shift",
+        "action": "크루즈 컨트롤"
+      },
+      {
+        "key": "O",
+        "action": "히터·에어컨"
+      },
+      {
+        "key": "U",
+        "action": "정비창"
+      },
+      {
+        "key": "V",
+        "action": "차량 원형 메뉴"
+      },
+      {
+        "key": "Z",
+        "action": "좌석 이동"
+      }
+    ]
+  },
+  "vehicleTypes": {
+    "build": "B42.18",
+    "source": "https://github.com/mitcaka/PZ-42.18/tree/main/scripts/generated/vehicles",
+    "intro": "게임 스크립트(B42.18) 기준. 트렁크에 *가 붙은 값은 차량에 따로 정해진 값이 없어 기본 트렁크 부품 용량으로 표시함.",
+    "pick": [
+      {
+        "name": "쉐볼리에 니알라 (일반 승용차)",
+        "reason": "4인승, 가장 흔해서 찾기 쉬움"
+      },
+      {
+        "name": "쉐볼리에 세리스 웨건 (왜건)",
+        "reason": "4인승에 트렁크 60, 승용차 중 최대"
+      },
+      {
+        "name": "프랭클린 올-터레인 (SUV)",
+        "reason": "4인승, 튼튼하고 트렁크 넉넉함(85*)"
+      },
+      {
+        "name": "대시 불드라이버 (픽업 밴)",
+        "reason": "짐칸 130으로 대량 운반, 대신 느림(60)"
+      }
+    ],
+    "avoid": [
+      {
+        "name": "쉐볼리에 다트 (소형차)",
+        "reason": "느리고(70) 트렁크 작고 충돌에 약함"
+      },
+      {
+        "name": "쉐볼리에 코세트 (스포츠카)",
+        "reason": "2인승·트렁크 작음, 고급 주택가에만 있음"
+      },
+      {
+        "name": "프랭클린 밸러라인 (승합 밴)",
+        "reason": "6인승이지만 가속이 약하고 느림(60)"
+      },
+      {
+        "name": "대시 랜처 (오프로드)",
+        "reason": "2인승·트렁크 40, 짐 운반에 불리"
+      }
+    ],
+    "vehicles": [
+      {
+        "kind": "일반 승용차",
+        "model": "쉐볼리에 니알라",
+        "type": "승용차",
+        "seats": 4,
+        "trunk": 55,
+        "trunkIsPart": true,
+        "maxSpeed": 90,
+        "note": "가장 흔함(주차장 스폰 20%)"
+      },
+      {
+        "kind": "소형차",
+        "model": "쉐볼리에 다트",
+        "type": "승용차",
+        "seats": 4,
+        "trunk": 40,
+        "trunkIsPart": false,
+        "maxSpeed": 70,
+        "note": "느리고 충돌에 약함"
+      },
+      {
+        "kind": "소형차",
+        "model": "마스터슨 호라이즌",
+        "type": "승용차",
+        "seats": 4,
+        "trunk": 40,
+        "trunkIsPart": false,
+        "maxSpeed": 90,
+        "note": "소형이지만 속도 90"
+      },
+      {
+        "kind": "스포츠카",
+        "model": "쉐볼리에 코세트",
+        "type": "승용차",
+        "seats": 2,
+        "trunk": 30,
+        "trunkIsPart": true,
+        "maxSpeed": 120,
+        "note": "가장 빠름, 2인승·트렁크 작음"
+      },
+      {
+        "kind": "고급차",
+        "model": "머시아 랭 4000",
+        "type": "승용차",
+        "seats": 2,
+        "trunk": 45,
+        "trunkIsPart": true,
+        "maxSpeed": 105,
+        "note": "빠르지만 2인승, 정비 난도 높음"
+      },
+      {
+        "kind": "현대형 승용차",
+        "model": "대시 엘리트",
+        "type": "승용차",
+        "seats": 4,
+        "trunk": 45,
+        "trunkIsPart": true,
+        "maxSpeed": 90,
+        "note": ""
+      },
+      {
+        "kind": "현대형 승용차",
+        "model": "쉐볼리에 프리마니",
+        "type": "승용차",
+        "seats": 4,
+        "trunk": 45,
+        "trunkIsPart": false,
+        "maxSpeed": 90,
+        "note": ""
+      },
+      {
+        "kind": "왜건",
+        "model": "쉐볼리에 세리스 웨건",
+        "type": "승용차",
+        "seats": 4,
+        "trunk": 60,
+        "trunkIsPart": false,
+        "maxSpeed": 70,
+        "note": "승용차 중 트렁크 최대"
+      },
+      {
+        "kind": "오프로드",
+        "model": "대시 랜처",
+        "type": "승용차",
+        "seats": 2,
+        "trunk": 40,
+        "trunkIsPart": false,
+        "maxSpeed": 90,
+        "note": "2인승·엔진 소리 큼"
+      },
+      {
+        "kind": "SUV",
+        "model": "프랭클린 올-터레인",
+        "type": "승용차",
+        "seats": 4,
+        "trunk": 85,
+        "trunkIsPart": true,
+        "maxSpeed": 90,
+        "note": "튼튼함(탑승자 보호 1.3)"
+      },
+      {
+        "kind": "픽업트럭",
+        "model": "쉐볼리에 D6",
+        "type": "트럭",
+        "seats": 2,
+        "trunk": 110,
+        "trunkIsPart": false,
+        "maxSpeed": 70,
+        "note": "열린 짐칸 110, 튼튼함"
+      },
+      {
+        "kind": "픽업 밴",
+        "model": "대시 불드라이버",
+        "type": "트럭",
+        "seats": 2,
+        "trunk": 130,
+        "trunkIsPart": false,
+        "maxSpeed": 60,
+        "note": "짐칸 130, 느림(60)"
+      },
+      {
+        "kind": "스텝밴",
+        "model": "쉐볼리에 스텝 승합차",
+        "type": "밴",
+        "seats": 2,
+        "trunk": 160,
+        "trunkIsPart": false,
+        "maxSpeed": 70,
+        "note": "짐칸 160으로 최대"
+      },
+      {
+        "kind": "밴",
+        "model": "프랭클린 밸러라인",
+        "type": "밴",
+        "seats": 2,
+        "trunk": 130,
+        "trunkIsPart": false,
+        "maxSpeed": 65,
+        "note": "화물칸 130"
+      },
+      {
+        "kind": "승합 밴",
+        "model": "프랭클린 밸러라인",
+        "type": "밴",
+        "seats": 6,
+        "trunk": 50,
+        "trunkIsPart": true,
+        "maxSpeed": 60,
+        "note": "6인승, 가속 약함"
+      },
+      {
+        "kind": "경찰차",
+        "model": "경찰 쉐볼리에 니알라",
+        "type": "특수",
+        "seats": 4,
+        "trunk": 55,
+        "trunkIsPart": true,
+        "maxSpeed": 100,
+        "note": "경광등·사이렌"
+      },
+      {
+        "kind": "경찰 밴",
+        "model": "경찰 대시 불드라이버",
+        "type": "특수",
+        "seats": 2,
+        "trunk": 130,
+        "trunkIsPart": false,
+        "maxSpeed": 60,
+        "note": "경광등·사이렌, 짐칸 130"
+      },
+      {
+        "kind": "응급차",
+        "model": "구급차",
+        "type": "특수",
+        "seats": 2,
+        "trunk": 130,
+        "trunkIsPart": false,
+        "maxSpeed": 70,
+        "note": "경광등·사이렌, 짐칸 130"
+      },
+      {
+        "kind": "소방 픽업",
+        "model": "소방서 쉐볼리에 D6",
+        "type": "특수",
+        "seats": 2,
+        "trunk": 110,
+        "trunkIsPart": false,
+        "maxSpeed": 70,
+        "note": "경광등·사이렌, 픽업 기반"
+      }
+    ],
+    "tips": [
+      "주차장 차는 부품이 상한 경우가 많고, 고급 주택가 차는 상태가 좋은 편",
+      "트렁크가 망가질수록 들어가는 양이 줄어듦",
+      "처음부터 기름이 들어 있는 차는 절반이 안 됨(기본 45%)",
+      "경찰차·구급차·소방 픽업은 경광등과 사이렌이 있음 — 사이렌은 소리가 큼"
+    ]
+  },
+  "weaponGuide": {
+    "build": "B42.18",
+    "source": "https://raw.githubusercontent.com/mitcaka/PZ-42.18/main/scripts/generated/items/weapon.txt",
+    "intro": "수치는 게임 스크립트(B42.18) 원문 값. 대미지는 한 번 휘두를 때 범위, 내구는 수리 없이 버티는 정도(클수록 튼튼).",
+    "top": [
+      {
+        "name": "야구 방망이",
+        "reason": "튼튼하고(내구 15) 밀치기가 강함"
+      },
+      {
+        "name": "소방도끼",
+        "reason": "대미지 높고 문·나무를 잘 부숨"
+      },
+      {
+        "name": "쇠지렛대",
+        "reason": "튼튼하고(내구 15) 판자를 뜯을 수 있음"
+      },
+      {
+        "name": "마체테",
+        "reason": "한 손인데 대미지 2~3으로 강함"
+      },
+      {
+        "name": "손도끼",
+        "reason": "가볍고(1.5) 나무 베기 가능"
+      }
+    ],
+    "categories": [
+      {
+        "id": "Axe",
+        "name": "도끼",
+        "summary": "나무 베기와 문·바리케이드 부수기에 강함. 대부분 양손",
+        "weapons": [
+          {
+            "name": "소방도끼",
+            "nameEn": "Firefighter Axe",
+            "hands": "양손",
+            "damage": [
+              0.8,
+              2
+            ],
+            "condition": 13,
+            "weight": 3,
+            "note": "나무 베기·판자 뜯기 가능"
+          },
+          {
+            "name": "손도끼",
+            "nameEn": "Hatchet",
+            "hands": "한 손",
+            "damage": [
+              0.7,
+              1.5
+            ],
+            "condition": 10,
+            "weight": 1.5,
+            "note": "한 손·가벼움, 나무 베기 가능"
+          },
+          {
+            "name": "벌목 도끼",
+            "nameEn": "Wood Axe",
+            "hands": "양손",
+            "damage": [
+              1.3,
+              3
+            ],
+            "condition": 15,
+            "weight": 3,
+            "note": "문·나무에 가장 강함"
+          },
+          {
+            "name": "곡괭이",
+            "nameEn": "Pickaxe",
+            "hands": "양손",
+            "damage": [
+              1,
+              2.2
+            ],
+            "condition": 13,
+            "weight": 3,
+            "note": "그루터기 제거용"
+          }
+        ]
+      },
+      {
+        "id": "LongBlunt",
+        "name": "긴 둔기",
+        "summary": "양손. 밀치기가 강해 좀비를 넘어뜨리기 좋음",
+        "weapons": [
+          {
+            "name": "야구 방망이",
+            "nameEn": "Baseball Bat",
+            "hands": "양손",
+            "damage": [
+              0.8,
+              1.1
+            ],
+            "condition": 15,
+            "weight": 2,
+            "note": "내구도 높고 균형 좋음"
+          },
+          {
+            "name": "쇠지렛대",
+            "nameEn": "Crowbar",
+            "hands": "양손",
+            "damage": [
+              0.6,
+              1.15
+            ],
+            "condition": 15,
+            "weight": 2,
+            "note": "판자 뜯기 가능, 최대 3명 타격"
+          },
+          {
+            "name": "삽",
+            "nameEn": "Spade",
+            "hands": "양손",
+            "damage": [
+              0.8,
+              1.9
+            ],
+            "condition": 10,
+            "weight": 2,
+            "note": "최대 3명 타격"
+          },
+          {
+            "name": "대형 망치",
+            "nameEn": "Sledgehammer",
+            "hands": "양손",
+            "damage": [
+              2,
+              3
+            ],
+            "condition": 10,
+            "weight": 6,
+            "note": "대미지 최고 수준, 무게 6"
+          }
+        ]
+      },
+      {
+        "id": "SmallBlunt",
+        "name": "짧은 둔기",
+        "summary": "한 손. 가볍지만 대미지는 낮은 편",
+        "weapons": [
+          {
+            "name": "망치",
+            "nameEn": "Claw Hammer",
+            "hands": "한 손",
+            "damage": [
+              0.5,
+              1
+            ],
+            "condition": 10,
+            "weight": 1.5,
+            "note": "판자 뜯기·목공 도구 겸용"
+          },
+          {
+            "name": "납 파이프",
+            "nameEn": "Lead Pipe",
+            "hands": "한 손",
+            "damage": [
+              0.7,
+              1.2
+            ],
+            "condition": 15,
+            "weight": 1.5,
+            "note": "내구도 15로 튼튼함"
+          },
+          {
+            "name": "금속 파이프",
+            "nameEn": "Iron Pipe",
+            "hands": "한 손",
+            "damage": [
+              0.6,
+              1
+            ],
+            "condition": 8,
+            "weight": 1.5,
+            "note": "내구도 8로 약함"
+          },
+          {
+            "name": "프라이팬",
+            "nameEn": "Frying Pan",
+            "hands": "한 손",
+            "damage": [
+              0.3,
+              0.5
+            ],
+            "condition": 10,
+            "weight": 1.5,
+            "note": "대미지 매우 낮음, 비상용"
+          },
+          {
+            "name": "렌치",
+            "nameEn": "Wrench",
+            "hands": "한 손",
+            "damage": [
+              0.5,
+              1
+            ],
+            "condition": 9,
+            "weight": 1,
+            "note": "가벼움(1.0)"
+          }
+        ]
+      },
+      {
+        "id": "LongBlade",
+        "name": "긴 날붙이",
+        "summary": "대미지가 높음. 마체테는 한 손으로 씀",
+        "weapons": [
+          {
+            "name": "마체테",
+            "nameEn": "Machete",
+            "hands": "한 손",
+            "damage": [
+              2,
+              3
+            ],
+            "condition": 13,
+            "weight": 2,
+            "note": "한 손인데 대미지 2~3"
+          },
+          {
+            "name": "카타나",
+            "nameEn": "Katana",
+            "hands": "양손",
+            "damage": [
+              8,
+              8
+            ],
+            "condition": 10,
+            "weight": 2,
+            "note": "대미지 8.0(스크립트 원문 값)"
+          }
+        ]
+      },
+      {
+        "id": "SmallBlade",
+        "name": "짧은 날붙이",
+        "summary": "가볍지만 사거리가 짧고 밀치기가 거의 없음",
+        "weapons": [
+          {
+            "name": "부엌칼",
+            "nameEn": "Kitchen Knife",
+            "hands": "한 손",
+            "damage": [
+              0.3,
+              0.7
+            ],
+            "condition": 10,
+            "weight": 0.7,
+            "note": "가볍지만 약함"
+          },
+          {
+            "name": "사냥용 칼",
+            "nameEn": "Hunting Knife",
+            "hands": "한 손",
+            "damage": [
+              0.6,
+              1.2
+            ],
+            "condition": 10,
+            "weight": 1,
+            "note": "치명타 확률 높음"
+          },
+          {
+            "name": "큰 칼",
+            "nameEn": "Large Knife",
+            "hands": "한 손",
+            "damage": [
+              0.6,
+              1.1
+            ],
+            "condition": 10,
+            "weight": 1,
+            "note": ""
+          },
+          {
+            "name": "스크류드라이버",
+            "nameEn": "Screwdriver",
+            "hands": "한 손",
+            "damage": [
+              0.3,
+              0.7
+            ],
+            "condition": 10,
+            "weight": 0.5,
+            "note": "가장 가벼움(0.5)"
+          }
+        ]
+      },
+      {
+        "id": "Spear",
+        "name": "창",
+        "summary": "양손. 사거리가 긴 편이지만 내구도가 낮음",
+        "weapons": [
+          {
+            "name": "제작한 창",
+            "nameEn": "Wooden Spear",
+            "hands": "양손",
+            "damage": [
+              1,
+              1.4
+            ],
+            "condition": 5,
+            "weight": 2,
+            "note": "내구도 5, 쉽게 부서짐"
+          },
+          {
+            "name": "부엌칼 창",
+            "nameEn": "Spear with Kitchen Knife",
+            "hands": "양손",
+            "damage": [
+              1,
+              1.6
+            ],
+            "condition": 7,
+            "weight": 2.7,
+            "note": "부엌칼을 묶은 창"
+          },
+          {
+            "name": "사냥용 칼 창",
+            "nameEn": "Spear with Hunting Knife",
+            "hands": "양손",
+            "damage": [
+              1.2,
+              1.7
+            ],
+            "condition": 9,
+            "weight": 3,
+            "note": "사냥용 칼을 묶은 창"
+          },
+          {
+            "name": "긴 금속 날 창",
+            "nameEn": "Spear with Long Metal Head",
+            "hands": "양손",
+            "damage": [
+              1.2,
+              1.7
+            ],
+            "condition": 10,
+            "weight": 2.7,
+            "note": ""
+          }
+        ]
+      }
+    ],
+    "firearms": [
+      {
+        "name": "M9 권총",
+        "type": "권총",
+        "damage": [
+          0.6,
+          1
+        ],
+        "range": 15,
+        "sound": 100,
+        "ammo": "9mm탄",
+        "weight": 1.5
+      },
+      {
+        "name": "M1911 권총",
+        "type": "권총",
+        "damage": [
+          0.9,
+          1.2
+        ],
+        "range": 12,
+        "sound": 70,
+        "ammo": ".45탄",
+        "weight": 1.5
+      },
+      {
+        "name": "D-E 권총",
+        "type": "권총",
+        "damage": [
+          1,
+          1.6
+        ],
+        "range": 17,
+        "sound": 120,
+        "ammo": ".44탄",
+        "weight": 2
+      },
+      {
+        "name": "JS-2000 산탄총",
+        "type": "산탄총",
+        "damage": [
+          1.5,
+          2.2
+        ],
+        "range": 12,
+        "sound": 200,
+        "ammo": "산탄",
+        "weight": 4
+      },
+      {
+        "name": "더블 배럴 산탄총",
+        "type": "산탄총",
+        "damage": [
+          1.5,
+          2.2
+        ],
+        "range": 15,
+        "sound": 200,
+        "ammo": "산탄",
+        "weight": 4
+      },
+      {
+        "name": "사냥용 소총",
+        "type": "소총",
+        "damage": [
+          1.2,
+          2
+        ],
+        "range": 40,
+        "sound": 170,
+        "ammo": ".308탄",
+        "weight": 4
+      },
+      {
+        "name": "M16 자동소총",
+        "type": "소총",
+        "damage": [
+          1,
+          1.6
+        ],
+        "range": 30,
+        "sound": 150,
+        "ammo": "5.56mm탄",
+        "weight": 4
+      },
+      {
+        "name": "수렵총",
+        "type": "소총",
+        "damage": [
+          1,
+          1.6
+        ],
+        "range": 30,
+        "sound": 150,
+        "ammo": "5.56mm탄",
+        "weight": 4
+      }
+    ],
+    "tips": [
+      "도끼(소방도끼·손도끼·벌목 도끼)로 나무를 벨 수 있음",
+      "소방도끼·쇠지렛대·망치로 창문 판자(바리케이드)를 뜯을 수 있음",
+      "프라이팬은 대미지 0.3~0.5로 낮아 비상용",
+      "짧은 날붙이는 밀치기가 거의 없음 — 밀치기는 둔기가 유리",
+      "총소리 반경: 권총 70~120, 소총 150~170, 산탄총 200칸 — 좀비가 몰려옴"
+    ]
+  }
+}
