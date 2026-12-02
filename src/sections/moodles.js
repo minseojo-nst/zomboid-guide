@@ -1,5 +1,6 @@
 // 무들 응급사전(moodles): 검색 + 카테고리 필터. 이미지가 없으면 emoji를 그대로 보여 준다.
-import { h, clear, list, uid } from '../lib/dom.js';
+// PC(960px~): 카드 그리드, 원인·대처 모두 표시. 모바일: 아이콘·이름·위험도·대처 1줄만 보이고, 탭하면 원인까지 펼침.
+import { h, clear, list, uid, isMobile } from '../lib/dom.js';
 
 const LEVEL_LABEL = { low: '낮음', medium: '주의', high: '위험', critical: '치명' };
 const ALL = '전체';
@@ -33,31 +34,69 @@ function moodleIcon(item) {
 
 function moodleCard(item) {
   const level = Object.hasOwn(LEVEL_LABEL, item.dangerLevel) ? item.dangerLevel : 'unknown';
+  const causeId = uid('moodle-cause');
+
+  // 모바일 전용 펼침 버튼(768px 이상에서는 CSS로 숨김 → 탭 순서에서도 빠짐)
+  const toggle = h('button', {
+    type: 'button',
+    class: 'moodle-more',
+    'aria-expanded': 'false',
+    'aria-controls': causeId,
+    text: '원인 보기',
+  });
+
   const card = h(
     'li',
     { class: 'moodle', 'data-level': level, 'data-category': item.category, 'data-id': item.id },
-    moodleIcon(item),
     h(
       'div',
-      { class: 'moodle-main' },
+      { class: 'moodle-head' },
+      moodleIcon(item),
       h(
         'div',
-        { class: 'moodle-head' },
+        { class: 'moodle-title' },
         h('h3', { class: 'moodle-name', text: item.name }),
-        h('span', {
-          class: `badge badge-level level-${level}`,
-          text: LEVEL_LABEL[item.dangerLevel] ?? String(item.dangerLevel ?? ''),
-        }),
-        h('span', { class: 'badge badge-category', text: item.category }),
+        h(
+          'p',
+          { class: 'moodle-badges' },
+          h('span', {
+            class: `badge badge-level level-${level}`,
+            text: LEVEL_LABEL[item.dangerLevel] ?? String(item.dangerLevel ?? ''),
+          }),
+          h('span', { class: 'badge badge-category', text: item.category }),
+        ),
       ),
-      h(
-        'dl',
-        { class: 'moodle-body' },
-        h('div', {}, h('dt', { text: '원인' }), h('dd', { text: item.cause })),
-        h('div', {}, h('dt', { text: '대처' }), h('dd', { text: item.fix })),
-      ),
+      toggle,
+    ),
+    // 대처가 먼저: 게임 중에는 "지금 뭘 해야 하는지"가 우선
+    h(
+      'div',
+      { class: 'moodle-fix' },
+      h('span', { class: 'moodle-label', text: '대처' }),
+      h('p', { class: 'moodle-fix-text', text: item.fix }),
+    ),
+    h(
+      'div',
+      { class: 'moodle-cause', id: causeId },
+      h('span', { class: 'moodle-label', text: '원인' }),
+      h('p', { class: 'moodle-cause-text', text: item.cause }),
     ),
   );
+
+  function setOpen(open) {
+    card.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? '접기' : '원인 보기';
+  }
+  toggle.addEventListener('click', (event) => {
+    event.stopPropagation();
+    setOpen(!card.classList.contains('is-open'));
+  });
+  // 모바일에서는 카드 머리 어디를 눌러도 펼쳐지게(손가락 표적 확대)
+  card.querySelector('.moodle-head').addEventListener('click', () => {
+    if (isMobile()) setOpen(!card.classList.contains('is-open'));
+  });
+
   // 검색용 문자열(이름·원인·대처)
   card._search = `${item.name ?? ''}\n${item.cause ?? ''}\n${item.fix ?? ''}`.toLowerCase();
   return card;
@@ -135,7 +174,7 @@ export function renderMoodles(body, data) {
   });
 
   body.append(
-    h('p', { class: 'lead', text: '화면에 뜬 상태 아이콘이 무슨 뜻인지 찾아보세요. 왼쪽 띠 색이 위험도입니다.' }),
+    h('p', { class: 'lead', text: '화면에 뜬 상태 아이콘을 찾아 대처법부터 따라 하세요. 왼쪽 띠 색이 위험도입니다.' }),
     h(
       'div',
       { class: 'moodle-tools' },

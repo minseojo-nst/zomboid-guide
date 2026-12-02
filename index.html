@@ -2,15 +2,18 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Naraspace 좀보이드 생존 매뉴얼</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>좀보이드 생존 매뉴얼</title>
   <meta name="description" content="프로젝트 좀보이드 멀티플레이를 처음 시작하는 동료를 위한 생존 매뉴얼">
-  <meta name="theme-color" content="#1B1D17">
+  <meta name="theme-color" content="#121310">
   <meta name="color-scheme" content="dark">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <!-- 본문: Pretendard(동적 서브셋), 키캡·IP·포트: JetBrains Mono, 히어로 카피·Q 경고: Black Han Sans -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=JetBrains+Mono:wght@500;700&display=swap">
   <link rel="stylesheet" href="./src/styles.css">
   <!-- 모듈과 별개의 일반 스크립트: 모듈 로드가 실패해도(404·구형 브라우저) 안내를 띄우기 위함 -->
   <script>
@@ -47,15 +50,44 @@
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 
   <div class="layout" id="app">
+    <!-- 모바일(~767px) 전용 상단 슬림 헤더 -->
+    <header class="topbar">
+      <a class="topbar-title" href="#hero" data-meta="title">좀보이드 생존 매뉴얼</a>
+      <div class="topbar-actions">
+        <a class="topbar-map" data-meta="map" target="_blank" rel="noopener noreferrer" hidden>지도 열기</a>
+        <button type="button" class="topbar-menu" aria-expanded="false" aria-controls="toc-sheet">목차</button>
+      </div>
+    </header>
+    <nav class="toc-sheet" id="toc-sheet" aria-label="전체 목차" hidden>
+      <ul>
+        <li><a href="#hero">처음</a></li>
+        <li><a href="#goal">게임 목표</a></li>
+        <li><a href="#server">서버 접속</a></li>
+        <li><a href="#team">직업 가이드</a></li>
+        <li><a href="#checklist">1일차 체크</a></li>
+        <li><a href="#map">마을 지도</a></li>
+        <li><a href="#vehicle">차량 타기</a></li>
+        <li><a href="#weapons">무기 종류</a></li>
+        <li><a href="#keys">단축키</a></li>
+        <li><a href="#moodles">무들 사전</a></li>
+        <li><a href="#timeline">타임라인</a></li>
+      </ul>
+    </nav>
+
+    <!-- PC(1200px~) 좌측 사이드바 / 태블릿·화면 절반(768~1199px) 상단 고정 바 -->
     <nav class="site-nav" aria-label="섹션 바로가기">
       <ul>
         <li><a href="#hero">처음</a></li>
+        <li><a href="#goal">게임 목표</a></li>
         <li><a href="#server">서버 접속</a></li>
-        <li><a href="#team">캐릭터 만들기</a></li>
-        <li><a href="#checklist">1일차 체크리스트</a></li>
+        <li><a href="#team">직업 가이드</a></li>
+        <li><a href="#checklist">1일차 체크</a></li>
+        <li><a href="#map">마을 지도</a></li>
+        <li><a href="#vehicle">차량 타기</a></li>
+        <li><a href="#weapons">무기 종류</a></li>
         <li><a href="#keys">단축키</a></li>
-        <li><a href="#moodles">무들 응급사전</a></li>
-        <li><a href="#timeline">생존 타임라인</a></li>
+        <li><a href="#moodles">무들 사전</a></li>
+        <li><a href="#timeline">타임라인</a></li>
       </ul>
     </nav>
 
@@ -64,18 +96,38 @@
 
       <section id="hero" class="hero" aria-labelledby="hero-title"></section>
 
+      <section id="goal" class="section" aria-labelledby="goal-title">
+        <h2 id="goal-title">이 게임의 목표</h2>
+        <div data-body></div>
+      </section>
+
       <section id="server" class="section" aria-labelledby="server-title">
         <h2 id="server-title">서버 접속</h2>
         <div data-body></div>
       </section>
 
       <section id="team" class="section" aria-labelledby="team-title">
-        <h2 id="team-title">캐릭터 만들기</h2>
+        <h2 id="team-title">직업 가이드</h2>
         <div data-body></div>
       </section>
 
       <section id="checklist" class="section" aria-labelledby="checklist-title">
         <h2 id="checklist-title">1일차 체크리스트</h2>
+        <div data-body></div>
+      </section>
+
+      <section id="map" class="section" aria-labelledby="map-title">
+        <h2 id="map-title">로즈우드 지도</h2>
+        <div data-body></div>
+      </section>
+
+      <section id="vehicle" class="section" aria-labelledby="vehicle-title">
+        <h2 id="vehicle-title">차량 타기</h2>
+        <div data-body></div>
+      </section>
+
+      <section id="weapons" class="section" aria-labelledby="weapons-title">
+        <h2 id="weapons-title">무기 종류</h2>
         <div data-body></div>
       </section>
 
@@ -94,6 +146,15 @@
         <div data-body></div>
       </section>
     </main>
+
+    <!-- 모바일(~767px) 전용 하단 고정 탭바: 게임 중 자주 찾는 5개 구역 -->
+    <nav class="tabbar" aria-label="자주 찾는 구역">
+      <a href="#server"><span class="tab-icon" aria-hidden="true">📡</span><span class="tab-label">서버</span></a>
+      <a href="#team"><span class="tab-icon" aria-hidden="true">🪓</span><span class="tab-label">직업</span></a>
+      <a href="#checklist"><span class="tab-icon" aria-hidden="true">✅</span><span class="tab-label">1일차</span></a>
+      <a href="#keys"><span class="tab-icon" aria-hidden="true">⌨️</span><span class="tab-label">단축키</span></a>
+      <a href="#moodles"><span class="tab-icon" aria-hidden="true">🩹</span><span class="tab-label">무들</span></a>
+    </nav>
   </div>
 
   <!-- 데이터를 불러오지 못했을 때 보이는 안내 -->

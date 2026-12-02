@@ -1,15 +1,6 @@
-// 히어로: 덕트테이프로 붙인 비상 공지문(meta).
+// 히어로: 덕트테이프로 붙인 비상 공지문(meta). 모바일 상단 헤더의 제목·지도 링크도 함께 채운다.
 import { h, clear } from '../lib/dom.js';
-
-/** http(s) 주소만 허용한다. javascript: 같은 값이 JSON에 들어와도 링크로 만들지 않는다. */
-function safeHttpUrl(value) {
-  try {
-    const url = new URL(String(value));
-    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : null;
-  } catch {
-    return null;
-  }
-}
+import { safeHttpUrl } from '../lib/links.js';
 
 export function renderHero(root, data) {
   const meta = data.meta ?? {};
@@ -34,6 +25,18 @@ export function renderHero(root, data) {
       : null,
   );
   root.appendChild(notice);
+
+  // 모바일 상단 슬림 헤더
+  const topTitle = document.querySelector('.topbar [data-meta="title"]');
+  if (topTitle && meta.title) topTitle.textContent = meta.title;
+  const topMap = document.querySelector('.topbar [data-meta="map"]');
+  if (topMap) {
+    if (mapUrl) {
+      topMap.href = mapUrl;
+      topMap.setAttribute('aria-label', '지도 열기 (새 탭)');
+      topMap.hidden = false;
+    } else topMap.hidden = true;
+  }
 
   if (meta.title) document.title = meta.title;
 }

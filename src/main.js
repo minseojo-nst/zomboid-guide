@@ -6,10 +6,40 @@ import { renderChecklist } from './sections/checklist.js';
 import { renderKeys } from './sections/keys.js';
 import { renderMoodles } from './sections/moodles.js';
 import { renderTimeline } from './sections/timeline.js';
+import { renderGoal } from './sections/goal.js';
+import { renderMap } from './sections/map.js';
+import { renderVehicle } from './sections/vehicle.js';
+import { renderWeapons } from './sections/weapons.js';
 import { h } from './lib/dom.js';
+import { moreInfoLink, moreInfoUrlOf } from './lib/links.js';
 
 // 상대 경로: GitHub Pages의 하위 경로(/저장소명/)에서도 동작한다
 const DATA_URL = 'data/guide-data.json';
+
+// 섹션 id → moreInfoUrl 키("더 자세히 보기 ↗" 링크). 꿀 특성(beginnerTraits)은 team.js가 직접 붙인다.
+const MORE_INFO = {
+  server: ['serverInfo', '서버 접속'],
+  team: ['occupations', '직업'],
+  goal: ['gameGoal', '게임 목표'],
+  checklist: ['day1Checklist', '1일차 준비'],
+  map: ['townMap', '마을 지도'],
+  vehicle: ['vehicleGuide', '차량'],
+  keys: ['keybindings', '단축키'],
+  moodles: ['moodles', '무들'],
+  timeline: ['survivalTimeline', '생존 타임라인'],
+};
+
+/** 섹션 제목 오른쪽에 "더 자세히 보기 ↗" 링크를 붙인다(주소가 있을 때만). */
+function attachMoreInfo(data) {
+  for (const [id, [key, topic]] of Object.entries(MORE_INFO)) {
+    const link = moreInfoLink(moreInfoUrlOf(data, key), topic);
+    const title = document.getElementById(`${id}-title`);
+    if (!link || !title) continue;
+    const head = h('div', { class: 'section-head' });
+    title.replaceWith(head);
+    head.append(title, link);
+  }
+}
 
 async function loadData() {
   let response;
@@ -68,30 +98,54 @@ function revealChip(nav, link) {
   nav.scrollTo({ left, behavior: reduce ? 'auto' : 'smooth' });
 }
 
-/** 지금 보고 있는 섹션의 내비 링크를 강조한다. */
+/** 지금 보고 있는 섹션의 내비 링크(사이드바·상단 바·모바일 탭바)를 강조한다. */
 function watchSections() {
   if (!('IntersectionObserver' in window)) return;
   const nav = document.querySelector('.site-nav');
-  const links = new Map(
-    [...document.querySelectorAll('.site-nav a')].map((a) => [a.getAttribute('href').slice(1), a]),
-  );
+  const allLinks = [...document.querySelectorAll('.site-nav a, .tabbar a')];
+  const ids = [...new Set(allLinks.map((a) => a.getAttribute('href').slice(1)))];
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
-        links.forEach((link, id) => {
-          if (id === entry.target.id) {
+        for (const link of allLinks) {
+          if (link.getAttribute('href').slice(1) === entry.target.id) {
             link.setAttribute('aria-current', 'location');
-            revealChip(nav, link);
+            if (nav.contains(link)) revealChip(nav, link);
           } else link.removeAttribute('aria-current');
-        });
+        }
       }
     },
     { rootMargin: '-25% 0px -65% 0px' },
   );
-  links.forEach((_, id) => {
+  ids.forEach((id) => {
     const section = document.getElementById(id);
     if (section) observer.observe(section);
+  });
+}
+
+/** 모바일 상단 헤더의 [목차] 버튼: 전체 섹션 목록을 펼치고, 링크를 누르거나 Esc·바깥을 누르면 닫는다. */
+function setupTocSheet() {
+  const button = document.querySelector('.topbar-menu');
+  const sheet = document.getElementById('toc-sheet');
+  if (!button || !sheet) return;
+  const setOpen = (open) => {
+    sheet.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+    button.textContent = open ? '닫기' : '목차';
+  };
+  button.addEventListener('click', () => setOpen(sheet.hidden));
+  sheet.addEventListener('click', (event) => {
+    if (event.target.closest('a')) setOpen(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !sheet.hidden) {
+      setOpen(false);
+      button.focus();
+    }
+  });
+  document.addEventListener('click', (event) => {
+    if (!sheet.hidden && !sheet.contains(event.target) && !button.contains(event.target)) setOpen(false);
   });
 }
 
@@ -110,15 +164,21 @@ async function main() {
   }
 
   safeRender('hero', renderHero, data);
+  safeRender('goal', renderGoal, data);
   safeRender('server', renderServer, data);
   safeRender('team', renderTeam, data);
   safeRender('checklist', renderChecklist, data);
+  safeRender('map', renderMap, data);
+  safeRender('vehicle', renderVehicle, data);
+  safeRender('weapons', renderWeapons, data);
   safeRender('keys', renderKeys, data);
   safeRender('moodles', renderMoodles, data);
   safeRender('timeline', renderTimeline, data);
+  attachMoreInfo(data);
 
   document.getElementById('loading')?.remove();
   watchSections();
+  setupTocSheet();
   document.body.dataset.ready = 'true';
 
   // 주소에 #섹션이 붙어 들어온 경우, 렌더링이 끝난 뒤 위치를 다시 맞춘다

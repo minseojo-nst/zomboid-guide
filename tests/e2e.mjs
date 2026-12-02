@@ -73,7 +73,7 @@ function assertEqual(actual, expected, label) {
 
 // 의도된 상태(무들 이미지 파일 없음 → 404)로 생기는 리소스 로드 오류와,
 // 테스트 환경의 외부 글꼴 서버 접속 실패는 앱 오류가 아니므로 제외한다.
-const IGNORED_URL = [/\/assets\/images\/moodles\//, /fonts\.googleapis\.com/, /fonts\.gstatic\.com/];
+const IGNORED_URL = [/\/assets\/images\/moodles\//, /fonts\.googleapis\.com/, /fonts\.gstatic\.com/, /cdn\.jsdelivr\.net/];
 const pageErrors = [];
 const consoleErrors = [];
 
@@ -135,20 +135,20 @@ try {
       추천모드: [await count('#server .mod-item'), data.serverInfo.recommendedMods.length],
       '꿀 특성': [await count('#team [data-trait-group="good"] .trait'), data.beginnerTraits.good.length],
       '공짜 포인트 단점': [await count('#team [data-trait-group="freePointBad"] .trait'), data.beginnerTraits.freePointBad.length],
-      슬롯: [await count('#team .slot select'), 6],
+      직업카드: [await count('#team .job-card'), data.occupations.length],
+      게임목표단계: [await count('#goal .goal-stage'), (data.gameGoal?.stages ?? []).length],
+      약도장소: [await count('#map .place'), (data.townMap?.places ?? []).length],
+      약도핀: [await count('#map .map-pin'), (data.townMap?.places ?? []).length],
+      차량단계: [await count('#vehicle .vehicle-step'), (data.vehicleGuide?.steps ?? []).length],
+      확정명단: [await count('#team .team-member.is-roster'), (data.teamRoster ?? []).length],
+      근접무기: [await count('#weapons .weapon'), (data.weaponGuide?.categories ?? []).reduce((n, c) => n + c.weapons.length, 0)],
+      총기: [await count('#weapons .firearm'), (data.weaponGuide?.firearms ?? []).length],
+      차종: [await count('#vehicle .car'), (data.vehicleTypes?.vehicles ?? []).length],
     };
     for (const [label, [actual, expected]] of Object.entries(counts)) assertEqual(actual, expected, label);
 
-    // 직업: 슬롯마다 select 옵션 = "비어 있음" + 직업 이름(JSON 순서)
-    const optionTexts = await page.$$eval('#team .slot select', (selects) =>
-      selects.map((s) => [...s.options].map((o) => [o.value, o.textContent.trim()])),
-    );
-    const expectedOptions = [['', '비어 있음'], ...data.occupations.map((o) => [o.id, o.name])];
-    for (const options of optionTexts) same(options, expectedOptions, '직업 select 옵션(값·이름)');
-    assertEqual(await count('#team .catalog-job'), data.occupations.length, '직업 전체 목록 항목 수');
-
-    // 접힌 details 안의 텍스트는 보이지 않으므로 펼친 뒤 화면 값을 수집한다
-    await page.locator('#team .catalog summary').click();
+    // 접힌 직업 상세(details)는 펼친 뒤 화면 값을 수집한다
+    await page.$$eval('#team .job-more', (els) => els.forEach((el) => { el.open = true; }));
     const dom = await page.evaluate(() => {
       const vis = (el) => !!el && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
       // 보이는 요소의 글자만 그대로 반환한다(숨겨져 있으면 표시를 붙여 비교가 실패하게 함)
@@ -156,7 +156,7 @@ try {
       const all = (root, sel) => [...root.querySelectorAll(sel)];
       const $ = (sel, root = document) => root.querySelector(sel);
       const row = (root, term) =>
-        t(all(root, '.fact, .detail-row').find((r) => r.querySelector('dt')?.textContent.trim() === term)?.querySelector('dd'));
+        t(all(root, '.fact, .job-facts > div').find((r) => r.querySelector('dt')?.textContent.trim() === term)?.querySelector('dd'));
       const hero = $('#hero');
       const server = $('#server');
       return {
@@ -188,33 +188,39 @@ try {
             groupKey: group?.dataset.category ?? null,
           };
         }),
-        moodles: all($('#moodles'), '.moodle').map((el) => {
-          const dds = all(el, '.moodle-body dd');
-          return {
-            id: el.dataset.id,
-            name: t($('.moodle-name', el)),
-            emoji: t($('.moodle-emoji', el)),
-            category: t($('.badge-category', el)),
-            level: t($('.badge-level', el)),
-            cause: t(dds[0]),
-            fix: t(dds[1]),
-          };
-        }),
+        moodles: all($('#moodles'), '.moodle').map((el) => ({
+          id: el.dataset.id,
+          name: t($('.moodle-name', el)),
+          emoji: t($('.moodle-emoji', el)),
+          category: t($('.badge-category', el)),
+          level: t($('.badge-level', el)),
+          cause: t($('.moodle-cause-text', el)),
+          fix: t($('.moodle-fix-text', el)),
+        })),
         checklist: all($('#checklist'), '.check-row').map((el) => ({
           id: $('input', el).dataset.id,
           step: t($('.check-step', el)),
           title: t($('.check-title', el)),
           detail: t($('.check-detail', el)),
         })),
-        catalog: all($('#team'), '.catalog-job').map((el) => ({
-          id: el.dataset.id,
-          role: t($('h4', el.closest('.catalog-group'))),
-          name: t($('strong', el)),
-          points: t($('.points', el)),
-          bonuses: row(el, '기술 보너스'),
-          special: row(el, '특수 능력'),
-          tip: row(el, '팀 활용'),
-        })),
+        jobs: all($('#team'), '.job-card').map((el) => {
+          const lists = all(el, '.job-more-body > ul, .job-more-body > ol').map((ul) => all(ul, 'li').map(t));
+          return {
+            id: el.dataset.id,
+            role: t($('.job-head .role-chip', el)),
+            name: t($('.job-name', el)),
+            difficulty: $('.badge-difficulty', el) ? t($('.badge-difficulty', el)) : null,
+            pick: !!$('.badge-pick', el) && t($('.badge-pick', el)) === '초보 추천',
+            points: t($('.points', el)),
+            oneLiner: $('.job-oneliner', el) ? t($('.job-oneliner', el)) : null,
+            bonuses: row(el, '기술 보너스'),
+            special: row(el, '특수 능력'),
+            recommended: lists[0] ?? [],
+            avoid: lists[1] ?? [],
+            tasks: lists[2] ?? [],
+            tip: t($('.job-tip', el)),
+          };
+        }),
         traits: Object.fromEntries(
           all($('#team'), '[data-trait-group]').map((g) => [
             g.dataset.traitGroup,
@@ -223,6 +229,29 @@ try {
         ),
       };
     });
+
+    // 무기 카드 값: 이름·대미지 범위·내구·무게가 JSON(스크립트 원문 값)과 같아야 함
+    const fmtN = (n) => String(Number(n));
+    same(
+      await page.$$eval('#weapons .weapon', (els) =>
+        els.map((el) => [el.querySelector('.weapon-name').textContent, ...[...el.querySelectorAll('.stat dd')].map((d) => d.textContent)]),
+      ),
+      data.weaponGuide.categories.flatMap((c) =>
+        c.weapons.map((x) => [x.name, `${fmtN(x.damage[0])}~${fmtN(x.damage[1])}`, fmtN(x.condition), fmtN(x.weight)]),
+      ),
+      '무기 수치(대미지·내구·무게)',
+    );
+    same(
+      await page.$$eval('#vehicle .car', (els) => els.map((el) => [...el.children].slice(0, 5).map((c) => c.textContent))),
+      data.vehicleTypes.vehicles.map((v) => [
+        v.kind,
+        v.model,
+        String(v.seats),
+        v.trunk == null ? '—' : `${v.trunk}${v.trunkIsPart ? '*' : ''}`,
+        String(v.maxSpeed),
+      ]),
+      '차종 수치(좌석·트렁크·속도)',
+    );
 
     // 히어로
     same(dom.hero, { title: data.meta.title, headline: data.meta.subtitle, version: data.meta.gameVersion }, '히어로(title/subtitle/gameVersion)');
@@ -258,52 +287,62 @@ try {
     );
     // 체크리스트
     same(dom.checklist, data.day1Checklist.map((c) => ({ id: c.id, step: c.step, title: c.title, detail: c.detail })), '체크리스트(step·title·detail)');
-    // 직업 전체 목록
+    // 직업 가이드 카드(정렬과 무관하게 id 기준 비교)
     const byId = (arr) => [...arr].sort((a, b) => a.id.localeCompare(b.id));
     same(
-      byId(dom.catalog),
+      byId(dom.jobs),
       byId(
         data.occupations.map((o) => ({
           id: o.id,
           role: o.role,
           name: o.name,
+          difficulty: o.difficulty ? `난이도 ${o.difficulty}` : null,
+          pick: o.beginnerPick === true,
           points: `시작 포인트 ${signed(o.points)}`,
+          oneLiner: o.oneLiner ?? null,
           bonuses: o.bonuses,
           special: o.special,
+          recommended: o.recommendedTraits ?? [],
+          avoid: o.avoidTraits ?? [],
+          tasks: o.earlyTasks ?? [],
           tip: o.teamTip,
         })),
       ),
-      '직업 전체 목록(role·name·points·bonuses·special·teamTip)',
+      '직업 카드(role·name·난이도·초보 추천·points·oneLiner·bonuses·special·특성·초반 할 일·teamTip)',
     );
+
+    // 초보자 추천순 정렬: 초보 추천 → 난이도 쉬운 순 → 데이터 순서
+    const diff = { 쉬움: 0, 보통: 1, 어려움: 2 };
+    const expectedOrder = data.occupations
+      .map((o, i) => ({ id: o.id, k: [o.beginnerPick === true ? 0 : 1, diff[o.difficulty] ?? 3, i] }))
+      .sort((a, b) => a.k[0] - b.k[0] || a.k[1] - b.k[1] || a.k[2] - b.k[2])
+      .map((x) => x.id);
+    same(await page.$$eval('#team .job-card', (els) => els.map((el) => el.dataset.id)), expectedOrder, '초보자 추천순 정렬');
+    // 역할 필터: 칩 하나를 누르면 그 역할 카드만 보임
+    const firstRole = data.occupations[0].role;
+    await page.locator('#team .job-tools .chip', { hasText: firstRole.split('/')[0] }).click();
+    assertEqual(
+      await page.locator('#team .job-card:visible').count(),
+      data.occupations.filter((o) => o.role === firstRole).length,
+      `역할 필터(${firstRole})`,
+    );
+    await page.locator('#team .job-tools .chip', { hasText: '전체' }).click();
+    assertEqual(await page.locator('#team .job-card:visible').count(), data.occupations.length, '역할 필터 해제');
+
+    // "더 자세히 보기 ↗" 링크: moreInfoUrl에 있는 섹션만, 새 탭으로
+    const moreLinks = await page.$$eval('a.more-info', (as) =>
+      as.map((a) => [a.getAttribute('href'), a.getAttribute('target'), a.textContent.trim()]),
+    );
+    const expectedMore = Object.values(data.moreInfoUrl ?? {}).filter((u) => /^https?:/.test(String(u)));
+    assertEqual(moreLinks.length, expectedMore.length, '더 자세히 보기 링크 수');
+    for (const [href, target, text] of moreLinks) {
+      assert(expectedMore.some((u) => new URL(u).href === href), `알 수 없는 더 보기 링크 ${href}`);
+      assert(target === '_blank' && text === '더 자세히 보기 ↗', `더 보기 링크 속성·문구 ${href}`);
+    }
     // 특성
     const traitView = (arr) => arr.map((x) => ({ name: x.name, cost: `${signed(x.cost)} 포인트`, desc: x.desc }));
     same(dom.traits.good, traitView(data.beginnerTraits.good), '꿀 특성(name·cost·desc)');
     same(dom.traits.freePointBad, traitView(data.beginnerTraits.freePointBad), '공짜 포인트 단점(name·cost·desc)');
-
-    // 슬롯 상세: 직업을 하나씩 골라 role·points·bonuses·special·teamTip이 정확히 나오는지 확인
-    for (const job of data.occupations) {
-      await page.locator('#team .slot select').nth(0).selectOption(job.id);
-      const shown = await page.evaluate(() => {
-        const panel = document.querySelector('#team .slot .slot-detail');
-        const vis = (el) => !!el && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
-        const t = (el) => (el ? (vis(el) ? el.textContent.trim() : `[숨김] ${el.textContent.trim()}`) : '[없음]');
-        const row = (term) =>
-          t([...panel.querySelectorAll('.detail-row')].find((r) => r.querySelector('dt').textContent.trim() === term)?.querySelector('dd'));
-        return {
-          role: t(panel.querySelector('.role-chip')),
-          points: t(panel.querySelector('.points')),
-          bonuses: row('기술 보너스'),
-          special: row('특수 능력'),
-          tip: row('팀 활용'),
-        };
-      });
-      same(
-        shown,
-        { role: job.role, points: `시작 포인트 ${signed(job.points)}`, bonuses: job.bonuses, special: job.special, tip: job.teamTip },
-        `슬롯 상세(${job.id})`,
-      );
-    }
-    await page.locator('#team .slot select').nth(0).selectOption('');
 
     // 외부 지도 링크(문구·속성)
     const link = page.locator('#hero a.notice-link');
@@ -316,7 +355,7 @@ try {
 
     // 앵커 내비: 링크 7개, 모두 대응 섹션 존재
     const hrefs = await page.$$eval('.site-nav a', (as) => as.map((a) => a.getAttribute('href')));
-    assertEqual(hrefs.length, 7, '내비 링크 수');
+    assertEqual(hrefs.length, await count('main > section'), '내비 링크 수 = 섹션 수');
     for (const href of hrefs) assertEqual(await count(href), 1, `내비 대상 ${href}`);
 
     await context.close();
@@ -493,21 +532,36 @@ try {
     await page.waitForSelector('body[data-ready="true"]');
     assertEqual(await progress(), `1 / ${total}`, '알 수 없는 id 무시');
 
-    // ---- 직업 조합 ----
-    const slot = (i) => page.locator('#team .slot select').nth(i);
+    // ---- 직업 조합(담기) ----
+    const add = (id) => page.locator(`#team .job-card[data-id="${id}"] .btn-add`).click();
+    const members = () => page.$$eval('#team .team-member.is-draft', (els) => els.map((el) => el.dataset.job));
+    const rosterCount = (data.teamRoster ?? []).length;
     const burglarWarning = page.locator('#team .warning[data-warning="burglar"]');
-    await slot(0).selectOption('fireofficer');
+    await add('fireofficer');
+    // 담은 직업에 이름 적기 → 새로고침해도 유지
+    await page.getByLabel('1번 소방관 이름').fill('김생존');
     await burglarWarning.waitFor({ state: 'visible' });
     await page.reload();
     await page.waitForSelector('body[data-ready="true"]');
-    assertEqual(await slot(0).inputValue(), 'fireofficer', 'reload 후 슬롯 1');
+    same(await members(), ['fireofficer'], 'reload 후 팀 구성');
+    assertEqual(await page.getByLabel('1번 소방관 이름').inputValue(), '김생존', 'reload 후 이름 유지');
+    assertEqual((await page.locator('#team .team-count').textContent()).trim(), `확정 ${rosterCount} · 초안 1`, '팀 인원 표시');
+    // 명단에 올릴 줄 복사: teamRoster 배열에 붙여 넣을 JSON 한 줄
+    await page.getByRole('button', { name: '명단에 올릴 줄 복사' }).click();
+    const copied = (await page.evaluate(() => navigator.clipboard.readText())).trim().replace(/,$/, '');
+    same(JSON.parse(copied), { name: '김생존', job: 'fireofficer' }, '명단용 줄 복사');
     assert(await burglarWarning.isVisible(), '도둑 미포함 경고 노출');
     assert((await burglarWarning.textContent()).includes('차량 배선을 딸 사람이 없음'), '경고 문구');
 
-    await slot(1).selectOption('burglar');
+    await add('burglar');
     assertEqual(await burglarWarning.count(), 0, '도둑 포함 시 경고 사라짐');
-    await slot(2).selectOption('burglar'); // 중복 선택 허용
-    assertEqual(await slot(2).inputValue(), 'burglar', '중복 선택 허용');
+    await add('burglar'); // 중복 담기 허용
+    same(await members(), ['fireofficer', 'burglar', 'burglar'], '중복 담기 허용');
+    assertEqual(
+      (await page.locator('#team .job-card[data-id="burglar"] .job-in-team').textContent()).trim(),
+      '팀에 2명',
+      '카드의 담긴 인원',
+    );
 
     // 역할 커버리지: 역할 목록은 JSON에서 추출
     const roles = [...new Set(data.occupations.map((o) => o.role))];
@@ -515,22 +569,33 @@ try {
     assert(await page.locator('#team .coverage-item.is-filled', { hasText: '차량/기동' }).count() === 1, '차량/기동 충족 표시');
     assert(await page.locator('#team .coverage-item.is-missing', { hasText: '생활/지원' }).count() === 1, '생활/지원 미충족 표시');
 
-    // 전투/파밍이 0명이면 경고
-    await slot(0).selectOption('');
+    // 전투/파밍이 0명이면 경고(1번 소방관 빼기)
+    await page.getByRole('button', { name: '1번 소방관 빼기' }).click();
     assert(await page.locator('#team .warning[data-warning="combat"]').isVisible(), '전투/파밍 0명 경고');
 
-    // 알 수 없는 id는 버림
-    await page.evaluate(() => localStorage.setItem('pz-guide:team:v1', JSON.stringify(['nobody', 'chef', 7, null])));
-    await page.reload();
-    await page.waitForSelector('body[data-ready="true"]');
-    assertEqual(await slot(0).inputValue(), '', '알 수 없는 id 버림');
-    assertEqual(await slot(1).inputValue(), 'chef', '유효 id 복원');
+    // 인원 제한 없음: 7명 이상 담아도 담기 버튼이 계속 동작
+    for (const id of ['chef', 'doctor', 'carpenter', 'mechanic', 'farmer', 'veteran']) await add(id);
+    assertEqual(await page.locator('#team .team-member.is-draft').count(), 8, '8명 담김(제한 없음)');
+    assertEqual(await page.locator('#team .btn-add[disabled]').count(), 0, '담기 버튼 비활성 없음');
+    // 이름이 빈 사람이 있으면 복사하지 않고 안내
+    await page.getByRole('button', { name: '명단에 올릴 줄 복사' }).click();
+    await page.locator('#toast', { hasText: '이름을 모두 적어야' }).waitFor({ timeout: 2000 });
 
-    await page.getByRole('button', { name: '조합 초기화' }).click();
-    assertEqual(await slot(1).inputValue(), '', '조합 초기화');
+    // 이전 버전 저장값(v2: 직업 id 배열 / v1: 빈 칸 포함 슬롯)은 이름 없는 초안으로 옮기고 알 수 없는 id는 버림
+    await page.evaluate(() => {
+      localStorage.removeItem('pz-guide:team:v3');
+      localStorage.removeItem('pz-guide:team:v2');
+      localStorage.setItem('pz-guide:team:v1', JSON.stringify(['', 'nobody', 'chef', 7, null, 'doctor']));
+    });
     await page.reload();
     await page.waitForSelector('body[data-ready="true"]');
-    assertEqual(await slot(1).inputValue(), '', '초기화 후 reload');
+    same(await members(), ['chef', 'doctor'], 'v1 저장값 이전');
+
+    await page.getByRole('button', { name: '초안 비우기' }).click();
+    assertEqual(await page.locator('#team .team-member.is-draft').count(), 0, '초안 비우기');
+    await page.reload();
+    await page.waitForSelector('body[data-ready="true"]');
+    assertEqual(await page.locator('#team .team-member.is-draft').count(), 0, '비운 뒤 reload');
     await context.close();
 
     // localStorage 접근이 예외를 던지는 환경(사생활 모드 등): 메모리로 동작하고 에러가 없어야 한다
@@ -545,7 +610,7 @@ try {
       },
     });
     await blocked.page.locator('#checklist .check-input').nth(0).check();
-    await blocked.page.locator('#team .slot select').nth(0).selectOption('doctor');
+    await blocked.page.locator('#team .job-card[data-id="doctor"] .btn-add').click();
     assertEqual(await blocked.page.locator('#checklist .progress-count').textContent(), `1 / ${total}`, 'localStorage 차단 시 진행도');
     assertEqual(pageErrors.length + consoleErrors.length, before, 'localStorage 차단 시 에러 없음');
     await blocked.context.close();
@@ -625,11 +690,10 @@ try {
       const { page, context } = await openPage({ contextOptions: vp.options });
       await page.evaluate(() => document.fonts.ready);
       await page.waitForTimeout(300);
-      // 접힌 "직업 전체 목록"도 가로 넘침이 없는지 확인하려고 한 번 펼친다
-      await page.locator('#team .catalog summary').click();
-      // 직업을 몇 명 골라 경고·상세 영역도 화면에 나오게 한다
-      await page.locator('#team .slot select').nth(0).selectOption('fireofficer');
-      await page.locator('#team .slot select').nth(1).selectOption('unemployed');
+      // 직업 상세를 펼치고 몇 명 담아 경고·팀 영역도 화면에 나오게 한다
+      await page.$$eval('#team .job-more', (els) => els.forEach((el) => { el.open = true; }));
+      await page.locator('#team .job-card[data-id="fireofficer"] .btn-add').click();
+      await page.locator('#team .job-card[data-id="unemployed"] .btn-add').click();
       await page.locator('#checklist .check-input').nth(0).check();
       // 기준은 clientWidth(세로 스크롤바 폭을 뺀 실제 레이아웃 폭). innerWidth는 스크롤바 폭을 포함해 판정이 느슨해진다.
       const { scrollWidth, clientWidth } = await page.evaluate(() => ({
@@ -656,33 +720,182 @@ try {
       },
     });
     assert(warnings.some((w) => w.includes('경고 기준 직업/역할을 데이터에서 찾지 못함')), `console.warn 없음: ${JSON.stringify(warnings)}`);
-    await page.locator('#team .slot select').nth(0).selectOption('fireofficer');
+    await page.locator('#team .job-card[data-id="fireofficer"] .btn-add').click();
     assertEqual(await page.locator('#team .warning[data-warning="burglar"]').count(), 0, '도둑 데이터가 없으면 도둑 경고 생략');
     await context.close();
   });
 
-  // ===== 모바일 내비: 활성 칩이 항상 보여야 함 =====
-  await check('모바일 상단 칩 내비: 활성 칩이 내비 안에서 보이고 페이지 가로 스크롤 없음', async () => {
+  // ===== 확정 명단(teamRoster)·약도·차량 가이드 =====
+  await check('확정 명단(JSON) 표시·약도 마커↔목록 연결·차량 가이드 단계', async () => {
+    const roster = [
+      { name: '김생존', job: 'burglar' },
+      { name: '이목수', job: 'carpenter', note: '거점 담당' },
+    ];
+    const { page, context } = await openPage({ route: overrideData((d) => { d.teamRoster = roster; }) });
+    const rows = await page.$$eval('#team .team-member.is-roster', (els) =>
+      els.map((el) => [el.querySelector('.member-name').textContent, el.querySelector('.member-job').textContent]),
+    );
+    same(rows, [['김생존', '도둑'], ['이목수', '목수']], '확정 명단 이름·직업');
+    assertEqual(await page.locator('#team .warning[data-warning="burglar"]').count(), 0, '명단에 도둑이 있으면 도둑 경고 없음');
+    assertEqual((await page.locator('#team .team-count').textContent()).trim(), '확정 2 · 초안 0', '확정 인원 표시');
+    assert(await page.locator('#team .coverage-item.is-filled', { hasText: '거점/제작' }).count() === 1, '명단 직업이 역할 커버리지에 반영');
+    await context.close();
+
+    // 약도: 장소 이름·번호가 JSON과 같고, 마커를 누르면 해당 장소가 강조됨
+    const mapView = await openPage({ contextOptions: { viewport: { width: 1440, height: 900 } } });
+    const places = data.townMap?.places ?? [];
+    same(
+      await mapView.page.$$eval('#map .place', (els) => els.map((el) => [el.dataset.no, el.querySelector('.place-name').textContent])),
+      places.map((p, i) => [String(p.no ?? i + 1), p.name]),
+      '약도 장소 목록',
+    );
+    if (places.length > 1) {
+      const target = places[1];
+      await mapView.page.locator(`#map .map-pin[data-no="${target.no}"]`).click();
+      assert(await mapView.page.locator(`#map .place.is-active[data-no="${target.no}"]`).isVisible(), '핀 클릭 → 장소 강조');
+      // 지도 이미지가 실제로 로드됨(깨진 이미지 아님)
+      const loaded = await mapView.page.$eval('#map .map-image', (img) => img.complete && img.naturalWidth > 0);
+      assert(loaded, '지도 이미지 로드');
+    }
+    // 차량 가이드: 단계 제목이 JSON 순서대로
+    same(
+      await mapView.page.$$eval('#vehicle .vehicle-step-title', (els) => els.map((el) => el.textContent)),
+      (data.vehicleGuide?.steps ?? []).map((s) => s.title),
+      '차량 단계 제목',
+    );
+    await mapView.context.close();
+    return `명단 ${roster.length}명 렌더링, 약도 ${places.length}곳, 차량 ${(data.vehicleGuide?.steps ?? []).length}단계`;
+  });
+
+  // ===== 모바일 전용 레이아웃 =====
+  await check('모바일 390px: 상단 헤더·하단 탭바 5개·무들 아코디언·직업↔팀 탭 전환', async () => {
     const { page, context } = await openPage({
       contextOptions: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
     });
-    for (const id of ['moodles', 'timeline']) {
-      await page.evaluate((sectionId) => document.getElementById(sectionId).scrollIntoView({ behavior: 'instant' }), id);
+    assertEqual(await page.locator('.site-nav').isVisible(), false, '모바일에서 상단 칩 내비 숨김');
+    assert(await page.locator('.topbar').isVisible(), '상단 슬림 헤더 표시');
+    // 히어로 공지문이 상단 헤더에 가려지지 않음
+    const gap = await page.evaluate(() => {
+      const bar = document.querySelector('.topbar').getBoundingClientRect();
+      const notice = document.querySelector('.notice').getBoundingClientRect();
+      return notice.top - bar.bottom;
+    });
+    assert(gap >= 0, `히어로가 상단 헤더에 가려짐(${gap}px)`);
+
+    // 하단 탭바: 5개, 높이 56px 이상, 탭하면 해당 섹션으로 이동하고 활성 표시
+    assertEqual(await page.locator('.tabbar a').count(), 5, '하단 탭 수');
+    const barHeight = await page.locator('.tabbar').evaluate((el) => el.getBoundingClientRect().height);
+    assert(barHeight >= 56, `탭바 높이 ${barHeight}`);
+    for (const id of ['moodles', 'keys', 'server']) {
+      await page.locator(`.tabbar a[href="#${id}"]`).tap();
       await page.waitForFunction(
-        (sectionId) => {
-          const link = document.querySelector(`.site-nav a[href="#${sectionId}"]`);
-          if (link?.getAttribute('aria-current') !== 'location') return false;
-          const nav = document.querySelector('.site-nav').getBoundingClientRect();
-          const rect = link.getBoundingClientRect();
-          return rect.left >= nav.left - 1 && rect.right <= nav.right + 1; // 부드러운 스크롤이 끝나면 칩이 내비 안에 들어옴
-        },
+        (sid) => document.querySelector(`.tabbar a[href="#${sid}"]`)?.getAttribute('aria-current') === 'location',
         id,
         { timeout: 4000 },
       );
+      // 부드러운 스크롤이 끝나 섹션 머리가 상단 헤더 바로 아래에 올 때까지 기다린다
+      const settled = await page
+        .waitForFunction(
+          (sid) => {
+            const top = document.getElementById(sid).getBoundingClientRect().top;
+            return top >= 0 && top < 120;
+          },
+          id,
+          { timeout: 4000 },
+        )
+        .then(() => true, () => false);
+      const top = await page.locator(`#${id}`).evaluate((el) => Math.round(el.getBoundingClientRect().top));
+      assert(settled, `#${id} 탭 이동 후 섹션 위치 ${top}`);
     }
+
+    // 무들 아코디언: 기본은 원인 숨김·대처 1줄, "원인 보기"로 펼침
+    const card = page.locator('#moodles .moodle').first();
+    await card.scrollIntoViewIfNeeded();
+    assertEqual(await card.locator('.moodle-cause').isVisible(), false, '접힌 상태에서 원인 숨김');
+    assert(await card.locator('.moodle-fix-text').isVisible(), '접힌 상태에서도 대처 표시');
+    await card.getByRole('button', { name: '원인 보기' }).tap();
+    assert(await card.locator('.moodle-cause').isVisible(), '펼치면 원인 표시');
+    assertEqual(await card.locator('.moodle-more').getAttribute('aria-expanded'), 'true', 'aria-expanded');
+    const othersFolded = await page.evaluate(() =>
+      [...document.querySelectorAll('#moodles .moodle')]
+        .slice(1)
+        .every((c) => getComputedStyle(c.querySelector('.moodle-cause')).display === 'none'),
+    );
+    assert(othersFolded, '나머지 카드는 접힌 상태 유지');
+
+    // 직업 가이드 ↔ 팀 조합 세그먼트 탭
+    await page.locator('#team').scrollIntoViewIfNeeded();
+    const guide = page.locator('#team .guide-panel');
+    const panel = page.locator('#team .team-panel');
+    assert(await guide.isVisible(), '기본은 직업 가이드');
+    assertEqual(await panel.isVisible(), false, '기본은 팀 패널 숨김');
+    await page.locator('#team .job-card[data-id="burglar"] .btn-add').tap();
+    const expectedTab = `우리 팀 (${(data.teamRoster ?? []).length + 1})`;
+    const teamTab = page.getByRole('tab', { name: /우리 팀/ });
+    assertEqual((await teamTab.textContent()).trim(), expectedTab, '탭에 인원 표시');
+    await teamTab.tap();
+    assert(await panel.isVisible(), '우리 팀 탭 전환');
+    assertEqual(await guide.isVisible(), false, '직업 가이드 숨김');
+    same(await page.$$eval('#team .team-member.is-draft', (els) => els.map((el) => el.dataset.job)), ['burglar'], '담은 직업 표시');
+    await page.reload();
+    await page.waitForSelector('body[data-ready="true"]');
+    assertEqual((await page.getByRole('tab', { name: /우리 팀/ }).textContent()).trim(), expectedTab, 'reload 후 localStorage 유지');
+    await page.getByRole('tab', { name: /우리 팀/ }).tap();
+    await page.getByRole('tab', { name: '직업 가이드' }).tap();
+    assert(await page.locator('#team .guide-panel').isVisible(), '직업 가이드로 복귀');
+
+    // 상단 [목차]: 전체 섹션 목록을 펼치고, 항목을 누르면 이동 후 닫힘
+    await page.getByRole('button', { name: '목차' }).tap();
+    const toc = page.locator('#toc-sheet');
+    assert(await toc.isVisible(), '목차 펼침');
+    assertEqual(await toc.locator('a').count(), await page.locator('.site-nav a').count(), '목차 항목 수 = 전체 섹션 수');
+    await toc.getByRole('link', { name: '차량 타기' }).tap();
+    assertEqual(await toc.isVisible(), false, '항목 선택 후 목차 닫힘');
+    await page.waitForFunction(() => location.hash === '#vehicle');
+
     const wide = await page.evaluate(() => document.scrollingElement.scrollWidth > document.documentElement.clientWidth);
     assertEqual(wide, false, '페이지 가로 스크롤');
     await context.close();
+  });
+
+  await check('PC 1440px: 좌측 사이드바 220px·우측 sticky 팀 패널 / 960px: 상단 1줄 바·2단', async () => {
+    const wideView = await openPage({ contextOptions: { viewport: { width: 1440, height: 900 } } });
+    let page = wideView.page;
+    const navBox = await page.locator('.site-nav').boundingBox();
+    assert(Math.round(navBox.width) === 220, `사이드바 폭 ${navBox.width}`);
+    assertEqual(await page.locator('.tabbar').isVisible(), false, 'PC에서 탭바 숨김');
+    assertEqual(await page.locator('#team .segment').isVisible(), false, 'PC에서 세그먼트 탭 숨김');
+    await page.locator('#team .job-card').nth(6).scrollIntoViewIfNeeded();
+    const pos = await page.evaluate(() => {
+      const panelEl = document.querySelector('#team .team-panel');
+      const listEl = document.querySelector('#team .job-list');
+      const panel = panelEl.getBoundingClientRect();
+      const list = listEl.getBoundingClientRect();
+      return {
+        panelLeft: Math.round(panel.left),
+        listRight: Math.round(list.right),
+        panelTop: Math.round(panel.top),
+        cols: getComputedStyle(listEl).gridTemplateColumns.split(' ').length,
+        position: getComputedStyle(panelEl).position,
+      };
+    });
+    assert(pos.position === 'sticky' && pos.panelLeft >= pos.listRight, `팀 패널이 오른쪽 sticky가 아님 ${JSON.stringify(pos)}`);
+    assert(pos.panelTop >= 0 && pos.panelTop < 100, `스크롤해도 팀 패널이 화면에 붙어 있어야 함(top ${pos.panelTop})`);
+    assertEqual(pos.cols, 2, '직업 카드 2단');
+    const moodleCols = await page.$eval('#moodles .moodle-list', (el) => getComputedStyle(el).gridTemplateColumns.split(' ').length);
+    assert(moodleCols >= 2, `무들 ${moodleCols}단`);
+    await wideView.context.close();
+
+    const half = await openPage({ contextOptions: { viewport: { width: 960, height: 900 } } });
+    page = half.page;
+    const bar = await page.locator('.site-nav').boundingBox();
+    assert(bar.y === 0 && bar.width >= 900 && bar.height <= 60, `960px 상단 1줄 바 ${JSON.stringify(bar)}`);
+    const serverCols = await page.$eval('#server .server-grid', (el) => getComputedStyle(el).gridTemplateColumns.split(' ').length);
+    assertEqual(serverCols, 2, '960px 서버 2단');
+    const keyCols = await page.$eval('#keys .key-groups', (el) => getComputedStyle(el).gridTemplateColumns.split(' ').length);
+    assertEqual(keyCols, 2, '960px 단축키 2단');
+    await half.context.close();
+    return `PC 직업 ${pos.cols}단·무들 ${moodleCols}단, 960px 서버·단축키 2단`;
   });
 
   // ===== 스타일: 색은 :root 토큰으로만 =====
@@ -699,7 +912,7 @@ try {
   await check('5. pageerror·console error 0건', async () => {
     assert(pageErrors.length === 0, `pageerror ${pageErrors.length}건: ${pageErrors.join(' | ')}`);
     assert(consoleErrors.length === 0, `console error ${consoleErrors.length}건: ${consoleErrors.join(' | ')}`);
-    return '무들 이미지 404·외부 글꼴 로드 오류 제외';
+    return '무들 이미지 404·외부 글꼴(Google Fonts·jsDelivr) 로드 오류 제외';
   });
 } finally {
   await browser.close();

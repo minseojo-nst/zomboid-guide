@@ -1,14 +1,15 @@
-// 단축키(keybindings). danger:true 항목은 맨 위 경고 블록, 나머지는 category별 묶음.
+// 단축키(keybindings). danger:true 항목은 맨 위 풀폭 경고 블록, 나머지는 category별 묶음.
+// PC(960px~): 카테고리 묶음 2단 그리드. 모바일: 좌측 고정폭 키캡 + 우측 동작·설명의 2열 표.
 import { h, clear, list, append } from '../lib/dom.js';
 
 /** 대문자 2자 이상(WASD)은 글자별 키캡으로 나누고, 그 외("Space", "우클릭 (유지)")는 넓은 키캡 하나 */
 function keycaps(key, large = false) {
   const text = String(key ?? '');
-  const size = large ? ' keycap-large' : '';
+  const size = large ? ' keycap-display' : '';
   if (/^[A-Z]{2,}$/.test(text)) {
     return h(
       'span',
-      { class: 'keycaps' },
+      { class: 'keycaps keycaps-split' },
       [...text].map((letter) => h('kbd', { class: `keycap${size}`, text: letter })),
     );
   }
@@ -60,15 +61,19 @@ export function renderKeys(body, data) {
 
   append(body, [
     dangers.length > 0 ? h('div', { class: 'danger-zone' }, dangers.map(dangerBlock)) : null,
-    categories.map((category) =>
-      h(
-        'div',
-        { class: 'key-group', 'data-category': category },
-        h('h3', { class: 'sub-title', text: category }),
+    h(
+      'div',
+      { class: 'key-groups' },
+      categories.map((category) =>
         h(
-          'ul',
-          { class: 'key-list' },
-          normals.filter((item) => item.category === category).map(keyRow),
+          'div',
+          { class: 'key-group', 'data-category': category },
+          h('h3', { class: 'sub-title', text: category }),
+          h(
+            'ul',
+            { class: 'key-list' },
+            normals.filter((item) => item.category === category).map(keyRow),
+          ),
         ),
       ),
     ),
