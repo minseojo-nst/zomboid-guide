@@ -681,6 +681,13 @@ main {
   font-weight: 700;
 }
 
+/* 공백 없는 긴 도메인은 전역 keep-all 때문에 줄바꿈되지 않아 모바일에서 넘침 → 아무 곳에서나 줄바꿈 허용 */
+.address-value,
+.fact-value {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .address-value.is-pending {
   font-size: var(--fs-body);
   font-weight: 500;
