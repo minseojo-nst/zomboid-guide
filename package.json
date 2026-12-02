@@ -1,0 +1,14 @@
+{
+  "name": "zomboid-company-guide",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "프로젝트 좀보이드 초보자용 정적 웹 생존 매뉴얼",
+  "scripts": {
+    "serve": "python -m http.server 8000",
+    "test:e2e": "node tests/e2e.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}

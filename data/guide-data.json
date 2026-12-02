@@ -1,0 +1,197 @@
+{
+  "meta": {
+    "title": "Naraspace 좀보이드 생존 매뉴얼",
+    "subtitle": "물리면 끝입니다. 뛰지 말고 걸으세요.",
+    "gameVersion": "Build 42 기준 (서버 버전에 맞게 수정)",
+    "externalMapUrl": "https://b42map.com/"
+  },
+  "serverInfo": {
+    "serverName": "OO팀 생존 서버",
+    "ip": "팀장님께 확인 후 입력",
+    "port": "16261",
+    "passwordNote": "사내 메신저 공지 참고 (보안상 웹 미기재)",
+    "spawnTown": "로즈우드 (Rosewood)",
+    "sleepSetting": "수면 불필요 (멀티 편의 설정)",
+    "rules": [
+      "시작 마을은 무조건 [로즈우드]로 선택해 합류하기",
+      "물렸을 경우(Bitten) 거점 밖에서 장비 벗어두고 정리하기",
+      "공용 창고 물품(특히 쇠지렛대, 도끼, 가방, 발전기 잡지)은 사용 후 제자리에",
+      "차량 운전 중 전방 주시 필수 (나무나 좀비 떼 정면충돌 시 엔진 사망)"
+    ],
+    "recommendedMods": [
+      { "name": "Skill Recovery Journal", "desc": "사망 시 스킬 경험치를 일지에 백업/복구 (멘탈 보호 필수)" },
+      { "name": "Common Sense", "desc": "쇠지렛대로 문 따기 등 상식적인 상호작용 추가" },
+      { "name": "Weapon Condition Indicator", "desc": "장착한 무기 내구도를 화면에 직관적으로 표시" }
+    ]
+  },
+  "survivalTimeline": [
+    {
+      "period": "1일차",
+      "title": "무기·가방·물병 확보 & 합류",
+      "desc": "시작 집에서 기본 장비를 챙기고 팀원들과 거점(소방서 추천)으로 모입니다."
+    },
+    {
+      "period": "1~9일차",
+      "title": "TV 공짜 스킬 파밍 (Life and Living)",
+      "desc": "매일 06:00(요리), 12:00(목공), 18:00(생존)에 TV를 틀어두면 공짜로 경험치가 오릅니다."
+    },
+    {
+      "period": "6~9일차 중 1회",
+      "title": "헬리콥터 이벤트 (주의!)",
+      "desc": "상공에 헬기 소리가 들리면 주변 좀비가 전부 몰려옵니다. 무조건 실내 커튼을 닫고 숨거나 차를 타고 멀리 피하세요."
+    },
+    {
+      "period": "0~30일차 사이",
+      "title": "단수 및 단전 발생",
+      "desc": "물과 전기가 랜덤 시점에 끊깁니다. 미리 빗물받이통(목공)과 발전기+발전기 사용법 잡지를 확보해야 합니다."
+    }
+  ],
+  "keybindings": [
+    { "key": "Q", "action": "소리 지르기 (절대 금지!)", "category": "위험", "danger": true, "note": "누르는 순간 동네 좀비가 다 몰려옵니다. 시작 전 키 설정에서 멀리 옮기는 것을 강력 추천합니다." },
+    { "key": "WASD", "action": "이동 (기본 걷기)", "category": "이동", "danger": false, "note": "걷기 속도만으로도 일반 좀비를 따돌릴 수 있습니다." },
+    { "key": "Shift", "action": "달리기 (조깅)", "category": "이동", "danger": false, "note": "스태미나가 급격히 소모되니 위급할 때만 짧게 사용하세요." },
+    { "key": "C", "action": "앉기 (은신 이동)", "category": "이동", "danger": false, "note": "소음과 시야 노출을 줄여줍니다. 파밍 시 기본 자세." },
+    { "key": "우클릭 (유지)", "action": "전투 조준 자세", "category": "전투", "danger": false, "note": "우클릭을 누른 채로 뒷걸음질 치면서 좌클릭으로 때리는 것이 기본입니다." },
+    { "key": "Space", "action": "밀치기 / 넘어진 좀비 밟기", "category": "전투", "danger": false, "note": "가장 중요한 생존 키! 코앞의 좀비를 밀어 넘어뜨린 뒤 머리 쪽에서 Space로 밟아 처치합니다." },
+    { "key": "E", "action": "상호작용 (문/창문 열기, 탑승)", "category": "상호작용", "danger": false, "note": "창문 앞에서 길게 누르면 창문을 넘습니다. (깨진 유리창은 먼저 제거 필수)" },
+    { "key": "V", "action": "차량 원형 메뉴", "category": "차량", "danger": false, "note": "차 안에서 V를 누르면 배선 따기, 좌석 이동, 에어컨, 트렁크 열기 등이 가능합니다." },
+    { "key": "H", "action": "건강 상태창 열기", "category": "상태", "danger": false, "note": "출혈, 긁힘, 물림 여부를 확인하고 붕대를 감을 때 사용합니다." },
+    { "key": "M", "action": "지도 열기", "category": "편의", "danger": false, "note": "팀원 위치 확인 및 주요 파밍 장소 메모가 가능합니다." }
+  ],
+  "moodles": [
+    {
+      "id": "bleeding",
+      "name": "출혈 (Bleeding)",
+      "category": "응급",
+      "dangerLevel": "high",
+      "emoji": "🩸",
+      "image": "assets/images/moodles/bleeding.png",
+      "cause": "좀비 공격, 깨진 유리창 넘기, 숲속에서 뛰다 나뭇가지에 긁힘",
+      "fix": "즉시 H키를 눌러 붕대나 찢어진 천으로 감으세요. 찢어진 천은 옷을 우클릭해 [옷 찢기]로 바로 만들 수 있습니다."
+    },
+    {
+      "id": "bitten",
+      "name": "물림 / 감염 (Bitten)",
+      "category": "응급",
+      "dangerLevel": "critical",
+      "emoji": "🧟",
+      "image": "assets/images/moodles/sick.png",
+      "cause": "좀비에게 물림 (건강창에 '물림' 표시). 긁힘(7%), 찢어짐(25%)과 달리 물림은 100% 사망 확정.",
+      "fix": "치료제가 없습니다. 장비와 가방을 안전하게 거점에 내려두고, 밖으로 나가 최후를 맞은 뒤 새 캐릭터로 합류하세요."
+    },
+    {
+      "id": "overencumbered",
+      "name": "과적 (무거움)",
+      "category": "신체",
+      "dangerLevel": "medium",
+      "emoji": "🎒",
+      "image": "assets/images/moodles/heavy.png",
+      "cause": "인벤토리 무게 한도를 초과해 아이템을 들고 있음",
+      "fix": "이동 속도가 느려지고 체력이 75%까지 천천히 깎입니다. 가방에 옮겨 담거나 불필요한 통조림/도구를 바닥·차량에 내려두세요."
+    },
+    {
+      "id": "exhausted",
+      "name": "지침 (스태미나 고갈)",
+      "category": "신체",
+      "dangerLevel": "high",
+      "emoji": "😮‍💨",
+      "image": "assets/images/moodles/exhausted.png",
+      "cause": "달리기, 연속 근접 전투, 무거운 짐 운반",
+      "fix": "근접 공격력이 반토막 나고 느려집니다. 전투를 멈추고 바닥 우클릭 → [바닥에 앉기] 또는 의자 우클릭 → [휴식]으로 회복하세요."
+    },
+    {
+      "id": "muscle_strain",
+      "name": "근육 피로 (Build 42)",
+      "category": "신체",
+      "dangerLevel": "medium",
+      "emoji": "💪",
+      "image": "assets/images/moodles/pain.png",
+      "cause": "무거운 무기를 쉬지 않고 계속 휘두름 (Build 42 신규 시스템)",
+      "fix": "공격 속도와 데미지가 크게 줄어듭니다. 전투 중 무리하지 말고 안전한 곳에서 휴식하거나 팀원과 교대하세요."
+    },
+    {
+      "id": "panic",
+      "name": "공황 (Panic)",
+      "category": "정신",
+      "dangerLevel": "medium",
+      "emoji": "😱",
+      "image": "assets/images/moodles/panic.png",
+      "cause": "좀비를 여러 마리 동시에 목격하거나 갑자기 마주침",
+      "fix": "치명타 확률과 총기 명중률이 급감합니다. 베타 차단제를 먹거나 좀비 시야에서 벗어나면 서서히 진정됩니다."
+    },
+    {
+      "id": "thirsty",
+      "name": "목마름 (Thirsty)",
+      "category": "생존",
+      "dangerLevel": "low",
+      "emoji": "💧",
+      "image": "assets/images/moodles/thirsty.png",
+      "cause": "수분 부족",
+      "fix": "물병에 물을 채워 메인 인벤토리(가방 X)에 넣어두면 캐릭터가 알아서 자동으로 마십니다."
+    },
+    {
+      "id": "hungry",
+      "name": "배고픔 (Hungry)",
+      "category": "생존",
+      "dangerLevel": "low",
+      "emoji": "🍗",
+      "image": "assets/images/moodles/hungry.png",
+      "cause": "식사 부족 (배부름 상태에서는 체력 회복 + 무게 한도 증가 보너스)",
+      "fix": "초반엔 냉장고의 신선식품(상하기 전)부터 먹고, 통조림은 비상용으로 아껴두세요. 썩거나 탄 음식은 절대 금지!"
+    },
+    {
+      "id": "wet_cold",
+      "name": "젖음 / 감기 (Wet & Cold)",
+      "category": "상태",
+      "dangerLevel": "medium",
+      "emoji": "🌧️",
+      "image": "assets/images/moodles/wet.png",
+      "cause": "비를 오래 맞거나 땀이 식음",
+      "fix": "감기에 걸리면 기침·재채기 소리에 좀비가 몰려옵니다. 수건으로 물기를 닦고, 실내에서 따뜻한 음식을 먹으며 쉬세요. (휴지를 들고 있으면 기침 소리 차단)"
+    },
+    {
+      "id": "bored_unhappy",
+      "name": "지루함 / 우울함",
+      "category": "정신",
+      "dangerLevel": "low",
+      "emoji": "😑",
+      "image": "assets/images/moodles/bored.png",
+      "cause": "실내에만 오래 있거나, 단조로운 음식 섭취, 좀비 시체 주변 체류",
+      "fix": "잠깐 밖에 나가 바람을 쐬거나 잡지·만화책 읽기, 맛있는 요리 먹기, 항우울제 복용으로 해결됩니다."
+    }
+  ],
+  "occupations": [
+    { "id": "fireofficer", "name": "소방관", "role": "전투/파밍", "points": 0, "bonuses": "체력 +1, 근력 +1, 도끼 +1, 전력질주 +1", "special": "없음", "teamTip": "초반 최강 탱커이자 근접전 담당. 초보자 1순위 추천." },
+    { "id": "policeofficer", "name": "경찰관", "role": "전투/파밍", "points": -4, "bonuses": "조준 +3, 재장전 +2, 날렵함 +1", "special": "없음", "teamTip": "중후반 총기 화력 담당. 초반엔 근접 무기를 병행해야 합니다." },
+    { "id": "veteran", "name": "베테랑", "role": "전투/파밍", "points": -8, "bonuses": "조준 +2, 재장전 +2", "special": "둔감함 (공황 완전 면역)", "teamTip": "좀비 떼 앞에서도 명중률이 떨어지지 않는 총기 전문가." },
+    { "id": "burglar", "name": "도둑", "role": "차량/기동", "points": -6, "bonuses": "은신 +2, 발소리 숨기기 +2, 날렵함 +2", "special": "차량 배선 따기 (열쇠 없이 시동)", "teamTip": "팀에 1명 필수! 초반 차량 확보로 팀 전체 파밍 속도를 극대화합니다." },
+    { "id": "mechanic", "name": "정비공", "role": "차량/기동", "points": -4, "bonuses": "차량정비 +3, 짧은 둔기 +1", "special": "아마추어 정비공", "teamTip": "부서진 차량 수리 및 부품 교체 담당. 중반 이후 핵심 인력." },
+    { "id": "carpenter", "name": "목수", "role": "거점/제작", "points": 2, "bonuses": "목공 +3, 짧은 둔기 +1", "special": "없음", "teamTip": "거점 방어벽, 2층 계단, 빗물받이통 제작 필수 인력." },
+    { "id": "chef", "name": "요리사", "role": "생활/지원", "points": -4, "bonuses": "요리 +3, 짧은 날붙이 +1, 정비 +1", "special": "요리사", "teamTip": "식량 효율 극대화 및 팀원 행복도·체중 관리 담당." },
+    { "id": "farmer", "name": "농부", "role": "생활/지원", "points": 2, "bonuses": "농사 +3", "special": "없음", "teamTip": "단수·단전 이후 장기 생존 시 식량 자급자족 담당." },
+    { "id": "doctor", "name": "의사", "role": "생활/지원", "points": 2, "bonuses": "의료 +3, 짧은 날붙이 +1", "special": "없음", "teamTip": "골절·깊은 상처 빠른 치료 담당 (단, 좀비 감염은 치료 불가)." },
+    { "id": "unemployed", "name": "무직", "role": "생활/지원", "points": 8, "bonuses": "없음", "special": "없음", "teamTip": "시작 포인트가 가장 많아 원하는 특성만 자유롭게 조합 가능." }
+  ],
+  "beginnerTraits": {
+    "good": [
+      { "name": "손재주 (Dextrous)", "cost": -2, "desc": "아이템 옮기는 속도 2배. 초보자 체감 편의성 1위." },
+      { "name": "고양이 눈 (Cat's Eyes)", "cost": -2, "desc": "밤이나 어두운 실내에서 시야 확보가 훨씬 쉬워짐." },
+      { "name": "강인함 (Strong) / 운동선수 (Athletic)", "cost": -10, "desc": "근력/체력을 대폭 올려 초반 생존력이 압도적으로 좋아짐." }
+    ],
+    "freePointBad": [
+      { "name": "높은 갈증 (High Thirst)", "cost": 6, "desc": "물만 조금 더 마시면 되는 사실상 공짜 포인트." },
+      { "name": "느린 독서가 (Slow Reader)", "cost": 2, "desc": "책 읽는 시간이 조금 길어지지만 멀티에선 큰 단점이 아님." },
+      { "name": "약한 위장 (Weak Stomach)", "cost": 3, "desc": "어차피 상하거나 탄 음식은 원래 안 먹으므로 공짜 포인트." },
+      { "name": "근시 (Short Sighted)", "cost": 2, "desc": "안경을 쓰면 페널티가 거의 상쇄되는 꿀 단점." }
+    ]
+  },
+  "day1Checklist": [
+    { "id": "chk_1", "step": "1", "title": "키 설정에서 [Q] 키 다른 곳으로 옮기기", "detail": "실수로 소리 질러서 1분 만에 사망하는 것을 방지합니다." },
+    { "id": "chk_2", "step": "2", "title": "시작 집 창문 커튼(시트) 전부 닫기", "detail": "창문 우클릭 → 커튼 닫기. 바깥 좀비 시야를 차단해야 안전합니다." },
+    { "id": "chk_3", "step": "3", "title": "무기·물병·가방 3종 세트 챙기기", "detail": "부엌에서 프라이팬/칼/물병, 옷장에서 가방을 찾아 장착하세요." },
+    { "id": "chk_4", "step": "4", "title": "비상용 찢어진 천(붕대) 2~3개 준비", "detail": "안 입는 옷을 우클릭해 찢어두면 출혈 시 즉시 지혈할 수 있습니다." },
+    { "id": "chk_5", "step": "5", "title": "TV 켜고 볼륨 줄이기 (볼륨 1~2칸)", "detail": "Life and Living 채널로 공짜 스킬을 얻되, 소리가 크면 좀비가 몰립니다." },
+    { "id": "chk_6", "step": "6", "title": "손목시계(디지털) 줍기", "detail": "좀비를 처치해 디지털 시계를 차면 현재 시간과 온도를 알 수 있습니다." },
+    { "id": "chk_7", "step": "7", "title": "팀원들과 로즈우드 거점(소방서 등)으로 합류", "detail": "절대 뛰지 말고 걸어서 이동하며, 3마리 이상 몰리면 돌아가세요." }
+  ]
+}

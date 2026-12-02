@@ -1,0 +1,9 @@
+---
+name: sync-assets
+description: assets/images/ 폴더의 게임 이미지를 최적화하고 data/guide-data.json의 이미지 경로와 동기화합니다.
+---
+# 작업 절차
+1. `assets/images/` 내의 모든 PNG/JPG 파일을 스캔합니다.
+2. 파일 크기가 300KB를 넘는 스크린샷은 품질 손실이 적은 선에서 WebP로 변환하거나 리사이징합니다.
+3. `data/guide-data.json`의 `moodles[].image` 경로와 실제 파일명이 일치하는지 대조합니다.
+4. 누락된 이미지가 있으면 콘솔에 목록을 출력하고, UI에서 `emoji` fallback이 깨지지 않는지 확인합니다.
